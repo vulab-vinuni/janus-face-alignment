@@ -35,22 +35,26 @@ Releases only add files; nothing described in an earlier version has been remove
 | `models/mace/` | Fine-tuned MACE potential used in the paper (`xamq_F2.model`; two-stage fine-tuning from MACE-MP-0 medium via `xamq_F.model`) and its data set (`train_F.xyz`, 9 453; `valid_F.xyz`, 1 093 configurations; extended XYZ with `REF_energy`, `REF_forces`, `REF_stress` from QE PBE). All configurations of 15 compounds, including SeInPbP and TeAlSnSb, are excluded. `archive_B330/` holds an earlier model for reference |
 | `data/monolayers/monolayers108_relaxed.extxyz` | Relaxed unit cells of the 108 monolayers (PBE+D3(BJ), QE) |
 | `data/md300K/md300K_summary.csv` | NVT MD at 300 K (fine-tuned MACE, 6×6 supercells, 5 ps): mean temperature, energy fluctuation and drift, mean-square and maximum out-of-plane displacement, broken bonds for all 108 monolayers |
-| `data/distance_scan/` | Rigid interlayer-distance scan of seven interfaces (Supplementary Note 5): input points and screening factor along the scan |
-| `data/transfer_test/` | Pre-registered transfer test (Supplementary Note 7): frozen selection and registration file (recorded before any DFT), MACE stacking scan, DFT-relaxed geometries, monolayer strain data, per-interface results and screening factors by family and contact |
-| `data/hse/` | HSE06 monolayer corrections (VASP; Supplementary Note 8): inputs, job script, face-resolved PBE/HSE06 band edges of the 108 monolayers and the propagation summary |
+| `data/distance_scan/` | Rigid interlayer-distance scan of seven interfaces (Supplementary Note 4): input points and screening factor along the scan |
+| `data/transfer_test/` | Pre-registered transfer test (Supplementary Note 8): frozen selection and registration file (recorded before any DFT), MACE stacking scan, DFT-relaxed geometries, monolayer strain data, per-interface results and screening factors by family and contact |
+| `data/hse/` | HSE06 monolayer corrections (VASP; Supplementary Note 7): inputs, job script, face-resolved PBE/HSE06 band edges of the 108 monolayers and the propagation summary |
+| `data/hse/het6_check/` | Direct HSE06 calculations on six heterostructures and HSE06+SOC on three of them (VASP; Supplementary Note 7): inputs, job script and `het6_results.txt` |
+| `data/hse/soc6_check/` | Direct HSE06+SOC on six monolayers compared with the additive HSE06 + SOC treatment (Supplementary Note 7) |
+| `data/monolayers/soc_gap_reduction.csv` | Gap reduction by spin–orbit coupling for the 108 monolayers (QE, PBE vs PBE+SOC) |
+| `data/selection/` | Interface lists of the pilot set and the two expansion batches of the DFT heterostructure set |
 | `data/janus1328/` | Database of 1 328 Janus monolayers in five families used for the transfer test: properties (Supplementary Data 2) and relaxed structures |
 | `data/blind_test_round2/` | Frozen predictions and registration of a second blind round (40 interfaces) |
 | `data/phonons/supercell_convergence.csv` | Lowest near-Γ frequency in 6×6, 8×8 and 10×10 supercells for ten compounds |
 | `models/model_frozen.json` | Frozen parameters of the contact-resolved model (S_XX, S_XQ, S_QQ, d_int) and classifier thresholds used in the blind test |
 | `workflow/qe/` | Quantum ESPRESSO workflow: monolayer strain grid, effective masses, bilayer relaxation and post-processing (layer projection, electrostatic potential), result assembly |
-| `analysis/` | Linear-response models, ML residual, localization and SBO classifiers, blind-test selection and evaluation, alignment-map prediction, MACE phonon and MD scripts; `robustness_stats.py` and `soc_confident.py` (Supplementary Notes 1–4, SOC), `distance_scan/`, `transfer_test/`, `hse/` |
-| `figures/` | Scripts that generate the main and supplementary figures |
+| `analysis/` | Linear-response models, ML residual, localization and SBO classifiers, blind-test selection and evaluation, alignment-map prediction, MACE phonon and MD scripts; `robustness_stats.py` and `soc_confident.py` (Supplementary Notes 1–3 and 7), `distance_scan/`, `transfer_test/`, `hse/` |
+| `figures/` | Scripts that generate the main and supplementary figures (Fig. 1: `fig_workflow.py`; Fig. 2 and Supplementary Fig. 3: `fig2_merged.py`; Fig. 3: `fig3_raw.py`; Fig. 4: `fig_merge.py`; Fig. 5: `analysis/transfer_test/fig_gen.py`; distance scan: `analysis/distance_scan/fig_a1.py`; HSE: `analysis/hse/fig_hse.py`; transfer-test and database figures: `analysis/transfer_test/`) |
 
 Notation: `f1`, `f2` are the faces in contact (X = chalcogen, Q = pnictogen); `contact` ∈ {XX, XQ, QQ}; energies in eV, lengths in Å.
 
 ## Requirements
 
-Python ≥ 3.10 with numpy, pandas, scipy, scikit-learn and matplotlib; ASE, phonopy and MACE for the phonon scripts; Quantum ESPRESSO ≥ 7.2 for the workflow. Cluster paths in the shell scripts are given as `$WORK`, `$SCRATCH` and `$HOME` and must be adapted.
+Python ≥ 3.10 with numpy, pandas, scipy, scikit-learn and matplotlib; ASE, phonopy and MACE for the phonon scripts; Quantum ESPRESSO ≥ 7.2 for the workflow. Cluster paths, project accounts and executables in the shell scripts are given as `$WORK`, `$SCRATCH`, `$HOME`, `$VASP_BIN` and `<your_project>` and must be adapted.
 
 ## Quick start
 
@@ -62,7 +66,7 @@ python analysis/eval_blind.py data/blind_test/blind60_predictions_FROZEN.csv dat
 
 ## Licence
 
-Code: MIT licence (`LICENSE`). Data: Creative Commons Attribution 4.0 (CC BY 4.0).
+Code: MIT licence (`LICENSE`). Data: Creative Commons Attribution 4.0 (CC BY 4.0). The same terms apply to the Zenodo archive.
 
 ## Citation
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=glr
-#SBATCH --account=acd115225
+#SBATCH --account=<your_project>
 #SBATCH --partition=ct224
 #SBATCH --nodes=2
 #SBATCH --ntasks-per-node=56

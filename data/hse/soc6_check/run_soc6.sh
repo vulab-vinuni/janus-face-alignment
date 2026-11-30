@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH -J hsesoc6
-#SBATCH -A acd115225
+#SBATCH -A <your_project>
 #SBATCH -p ct56
 #SBATCH -N 1
 #SBATCH --ntasks-per-node=56
@@ -10,8 +10,8 @@
 # run from hse108_vasp/ ; array task i = compound i of soc6.txt ; uses calc/<name>/POSCAR, potcars.txt, nbands.txt
 module purge; module load intel/2024 intelmpi/2021.11
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1; ulimit -s unlimited
-VASP=/work/u3830097/apps/vasp.6.5.0/bin/vasp_ncl
-POT=/home/u3830097/potpaw_PBE.54
+VASP=$VASP_BIN/vasp_ncl
+POT=$HOME/potpaw_PBE.54
 cd $SLURM_SUBMIT_DIR; R=$PWD
 mapfile -t L < soc6.txt; n=${L[$SLURM_ARRAY_TASK_ID]}; d=$R/calc/$n; cd $d
 [ -f DONE_SOC ] && exit 0

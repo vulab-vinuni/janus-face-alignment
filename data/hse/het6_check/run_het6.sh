@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH -J het6hse
-#SBATCH -A acd115225
+#SBATCH -A <your_project>
 #SBATCH -p ct56
 #SBATCH -N 1
 #SBATCH --ntasks-per-node=56
@@ -9,11 +9,11 @@
 #SBATCH -e log/%x-%A_%a.err
 # Direct HSE06 (all six) and HSE06+SOC (soc3.txt) of DFT heterostructures. Array task i = line i of het6.txt.
 # Same VASP, POTCARs and settings as hse108_vasp; POTCAR labels are taken from hse108_vasp/calc/<monolayer>/potcars.txt.
-# Usage (from het6_check/):  MONO=/work/u3830097/3.Janus108/H2_het/hse_vasp/hse108_vasp sbatch --array=0-5 run_het6.sh
+# Usage (from het6_check/):  MONO=$WORK/hse108_vasp sbatch --array=0-5 run_het6.sh
 module purge; module load intel/2024 intelmpi/2021.11
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1; ulimit -s unlimited
-VS=/work/u3830097/apps/vasp.6.5.0/bin/vasp_std; VN=/work/u3830097/apps/vasp.6.5.0/bin/vasp_ncl
-POT=/home/u3830097/potpaw_PBE.54; MONO=${MONO:?set MONO to the hse108_vasp directory}
+VS=$VASP_BIN/vasp_std; VN=$VASP_BIN/vasp_ncl
+POT=$HOME/potpaw_PBE.54; MONO=${MONO:?set MONO to the hse108_vasp directory}
 cd $SLURM_SUBMIT_DIR; R=$PWD; mkdir -p log
 mapfile -t L < het6.txt; n=${L[$SLURM_ARRAY_TASK_ID]}; d=$R/calc/$n; cd $d
 # POTCAR: each species line of POSCAR (8 entries, layer 1 then layer 2) mapped to the label used for that element in the monolayers

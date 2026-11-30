@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH -J hse108
-#SBATCH -A acd115225
+#SBATCH -A <your_project>
 #SBATCH -p ct56
 #SBATCH -N 1
 #SBATCH --ntasks-per-node=56
@@ -10,8 +10,8 @@
 # one compound at a time on a full node; array task i takes compounds i, i+N, i+2N, ...
 module purge; module load intel/2024 intelmpi/2021.11
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1; ulimit -s unlimited
-VASP=/work/u3830097/apps/vasp.6.5.0/bin/vasp_std
-POT=/home/u3830097/potpaw_PBE.54
+VASP=$VASP_BIN/vasp_std
+POT=$HOME/potpaw_PBE.54
 cd $SLURM_SUBMIT_DIR; R=$PWD
 N=${SLURM_ARRAY_TASK_COUNT:-1}; I=${SLURM_ARRAY_TASK_ID:-0}
 mapfile -t L < ${LIST:-list.txt}
