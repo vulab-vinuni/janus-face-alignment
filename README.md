@@ -48,7 +48,7 @@ Releases only add files; nothing described in an earlier version has been remove
 | `models/model_frozen.json` | Frozen parameters of the contact-resolved model (S_XX, S_XQ, S_QQ, d_int) and classifier thresholds used in the blind test |
 | `workflow/qe/` | Quantum ESPRESSO workflow: monolayer strain grid, effective masses, bilayer relaxation and post-processing (layer projection, electrostatic potential), result assembly |
 | `analysis/` | Linear-response models, ML residual, localization and SBO classifiers, blind-test selection and evaluation, alignment-map prediction, MACE phonon and MD scripts; `robustness_stats.py` and `soc_confident.py` (Supplementary Notes 1–3 and 7), `distance_scan/`, `transfer_test/`, `hse/` |
-| `figures/` | Scripts that generate the main and supplementary figures (Fig. 1: `fig_workflow.py`; Fig. 2 and Supplementary Fig. 3: `fig2_merged.py`; Fig. 3: `fig3_raw.py`; Fig. 4: `fig_merge.py`; Fig. 5: `analysis/transfer_test/fig_gen.py`; distance scan: `analysis/distance_scan/fig_a1.py`; HSE: `analysis/hse/fig_hse.py`; transfer-test and database figures: `analysis/transfer_test/`) |
+| `figures/` | Scripts that generate the main and supplementary figures (Fig. 1: `fig_workflow.py`; Fig. 2 and Supplementary Fig. 3: `fig2_merged.py`; Fig. 3: `fig3_raw.py`; Fig. 4: `fig_merge.py`; Fig. 5: `analysis/transfer_test/fig_gen.py`; distance scan: `analysis/distance_scan/fig_a1.py`; HSE: `analysis/hse/fig_hse.py`; transfer-test and database figures: `analysis/transfer_test/`; data-flow diagram (Supplementary Fig. 9): `figures/figS_dataflow.py`) |
 
 Notation: `f1`, `f2` are the faces in contact (X = chalcogen, Q = pnictogen); `contact` ∈ {XX, XQ, QQ}; energies in eV, lengths in Å.
 
