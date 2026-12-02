@@ -1,5 +1,5 @@
 """Shared QE utilities for the Janus alignment pipeline (numpy + standard library only, runs on clusters).
-   - write_pw(): generate pw.x input (PBE+D3(BJ), 2D cutoff, SG15) as used for the monolayers/heterostructures
+   - write_pw(): generate pw.x input (PBE+D3(BJ), 2D cutoff; SG15 pseudopotentials for Se, Te, In, Pb, P and PseudoDojo for S, Al, Ga, Si, Ge, Sn, As, Sb) as used for the monolayers/heterostructures
    - read_xml(): read data-file-schema.xml -> eigenvalues (eV), k (Å^-1, cartesian), weights, E_F, nelec, cell
    - planar_avg(): read avg.dat from average.x -> z (Å), V (eV)
    - vac_levels(): vacuum levels on both sides (window 4–7 Å from the outermost atom) + flatness
