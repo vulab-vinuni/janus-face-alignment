@@ -206,7 +206,7 @@ for k in range(8): W.add_patch(Wedge((HX, HY), HR, k * 45, (k + 1) * 45, width=.
 W.add_patch(Circle((HX, HY), HR - .9, fc="white", ec="none", zorder=3))
 W.text(HX, HY + 3.0, "models", ha="center", va="center", fontweight="bold", color=INK, zorder=4)
 W.text(HX - 4.6, HY - .7, "1  S(contact)\n2  ML correction\n3  classifier", ha="left", va="center", linespacing=1.15, color=INK, zorder=4)
-outs = [("Interface dipole  (1 + 2)", 27.5, "r² = 0.94 (CV)"), ("Hybridization regime  (3)", 17.5, "AUC = 0.87 (CV)"), ("Alignment type  (1–3 + gaps)", 7.5, "1 105 confident of 7 796")]
+outs = [("Interface dipole  (1 + 2)", 27.5, "r² = 0.94 (CV)"), ("Hybridization regime  (3)", 17.5, "AUC = 0.87 (CV)"), ("Alignment type  (1–3 + gaps)", 7.5, "1 105 confident of 6 212 gapped")]
 W.plot([HX + HR, 46.0], [HY, HY], c="#7A8494", lw=.9, zorder=2); W.plot([46.0, 46.0], [outs[0][1], outs[2][1]], c="#7A8494", lw=.9, zorder=2)
 T = pd.read_csv("train_oof.csv"); D = pd.read_csv("../ana2/all/pred_final.csv"); A = pd.read_csv("pred7796_hyb.csv"); A = A[A.conf]
 for k, (name, y, stat) in enumerate(outs):
