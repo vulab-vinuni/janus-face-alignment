@@ -10,10 +10,19 @@ authors:
   - family-names: Vuong
     given-names: Khiet An
     affiliation: "Center for Materials Innovation and Technology (CMIT), VinUniversity, Hanoi, Vietnam"
+  - family-names: Nguyen
+    given-names: Hanh T. T.
+    affiliation: "Center for Materials Innovation and Technology (CMIT), VinUniversity, Hanoi, Vietnam"
+  - family-names: Tran
+    given-names: Ngoc Quang
+    affiliation: "Center for Materials Innovation and Technology (CMIT), VinUniversity, Hanoi, Vietnam"
+  - family-names: Nguyen
+    given-names: Tuan Dung
+    affiliation: "Center for Materials Innovation and Technology (CMIT), VinUniversity, Hanoi, Vietnam"
+  - family-names: Vo
+    given-names: Khuong Dien
+    affiliation: "College of Natural Sciences, Can Tho University, Can Tho, Vietnam"
   - family-names: Vu
     given-names: Minh Canh
     affiliation: "CMIT and College of Engineering and Computer Science, VinUniversity, Hanoi, Vietnam"
-  - family-names: Vo
-    given-names: Khuong Dien
-    affiliation: "Can Tho University, Can Tho, Vietnam"
 keywords: [Janus monolayers, van der Waals heterostructures, band alignment, interface dipole, DFT, machine learning]

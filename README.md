@@ -2,7 +2,7 @@
 
 Data, models and scripts for the manuscript
 
-> V. K. An, V. M. Canh, V. K. Dien, *The contact face shapes band alignment and its predictability in Janus van der Waals heterostructures* (submitted to *Nature Communications*).
+> K. A. Vuong, H. T. T. Nguyen, N. Q. Tran, T. D. Nguyen, V. K. Dien, M. C. Vu, *The contact face shapes band alignment and its predictability in Janus van der Waals heterostructures* (submitted to *Nature Communications*).
 
 The study covers 108 Janus X–A–M–Q monolayers (X = S, Se, Te; A = Al, Ga, In; M = Si, Ge, Sn, Pb; Q = P, As, Sb). It includes 832 explicit DFT heterostructure calculations, a contact-resolved linear-response model of the interface dipole with a machine-learned correction, a blind test whose predictions were frozen before the DFT calculations, and a confidence-resolved alignment map of 7 796 lattice-matched interfaces.
 
@@ -74,5 +74,5 @@ Please cite the article above (details will be added on publication).
 
 ## Contact
 
-Vuong Khiet An — an.kv@vinuni.edu.vn
+Minh Canh Vu (corresponding author) — canh.vm@vinuni.edu.vn; Khiet An Vuong — an.kv@vinuni.edu.vn
 HE³ Lab, Center for Materials Innovation and Technology (CMIT), VinUniversity, Hanoi, Vietnam
