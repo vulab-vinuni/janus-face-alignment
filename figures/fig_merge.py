@@ -105,8 +105,12 @@ axs = [figM.add_subplot(gM[0, 0]), figS.add_subplot(gS[0, 0:2]), figM.add_subplo
 fig = figM
 ax = axs[0]
 CA = C
-for c in ("XX", "QX", "QQ"): ax.hist(D[D.contact == c].w_min, bins=np.linspace(0, 1, 21), color=CA[c], alpha=.55, label=LB[c], edgecolor="k", lw=.3)
-ax.set(xlabel=r"$w_{min}$", ylabel="count", ylim=(0, 60)); ax.legend(loc="upper right", fontsize=8.0)
+for c in ("XX", "QX", "QQ"):
+    w_ = D[D.contact == c].w_min; md = np.median(w_)
+    be = np.linspace(0, 1, 21); hc, _ = np.histogram(w_, bins=be)
+    ax.step(be, np.r_[hc, hc[-1]], where="post", color=CA[c], lw=2.0, label=f"{LB[c]} (median {md:.2f})")
+    ax.plot([md, md], [0, 47], color=CA[c], ls="--", lw=1.4)
+ax.set(xlabel=r"$w_{min}$", ylabel="count", ylim=(0, 70), xlim=(0, 1)); ax.legend(loc="upper right", fontsize=8.0, handlelength=1.6, borderaxespad=.2)
 th = np.arange(0, .86, .05); ax = axs[1]
 ax.plot(th, [np.abs(D.vbo_dft - D.vbo_and)[D.w_min >= t].mean() for t in th], "s-", c="#7F7F7F", ms=3, mfc="w", label="Anderson")
 ax.plot(th, [np.abs(D.vbo_dft - D.vbo_glr)[D.w_min >= t].mean() for t in th], "o-", c="k", ms=3, label="S(contact) model")
