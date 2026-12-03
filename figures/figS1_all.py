@@ -41,13 +41,13 @@ from matplotlib.lines import Line2D
 print("SeInPbP", r2(dd.ravel(), mm.ravel()), r2(dd[:, :3].ravel(), mm[:, :3].ravel()), np.abs(dd-mm).mean(), "MLFF", r2(dd.ravel(), dl.ravel()), r2(dd[:, :3].ravel(), dl[:, :3].ravel()), np.abs(dd-dl).mean())
 fig.legend([Line2D([], [], c=BLU, ls="--", dashes=DSH, lw=1.4), Line2D([], [], c=RED, lw=1.4), Line2D([], [], c=GRN, ls=":", lw=1.6)], ["DFT", "MACE (fine-tuned, family)", "VASP MLFF (SeInPbP only)"], loc="upper center", bbox_to_anchor=(.5, .975), ncol=3, frameon=False, fontsize=7.8)
 b = fig.add_subplot(gs[0, 1])
-sM = f"MACE  {r2(dd.ravel(), mm.ravel()):.3f} ({r2(dd[:, :3].ravel(), mm[:, :3].ravel()):.2f}), {np.abs(dd - mm).mean():.1f}"
-sL = f"MLFF  {r2(dd.ravel(), dl.ravel()):.3f} ({r2(dd[:, :3].ravel(), dl[:, :3].ravel()):.2f}), {np.abs(dd - dl).mean():.1f}"
+sM = f"MACE {r2(dd.ravel(), mm.ravel()):.3f} ({r2(dd[:, :3].ravel(), mm[:, :3].ravel()):.2f}), {np.abs(dd - mm).mean():.1f}"
+sL = f"MLFF {r2(dd.ravel(), dl.ravel()):.3f} ({r2(dd[:, :3].ravel(), dl[:, :3].ravel()):.2f}), {np.abs(dd - dl).mean():.1f}"
 b.scatter(dd.ravel(), mm.ravel(), s=9, facecolors="none", edgecolors=RED, lw=.6, zorder=2, label=sM)
 b.scatter(dd.ravel(), dl.ravel(), s=9, c=GRN, marker="x", lw=.6, alpha=.8, zorder=1, label=sL)
-b.plot([0, 360], [0, 360], "k-", lw=1); b.set(xlim=(0, 325), ylim=(0, 470)); b.set_xlabel("DFT (cm$^{-1}$)"); b.set_ylabel("model (cm$^{-1}$)", labelpad=1)
+b.plot([0, 360], [0, 360], "k-", lw=1); b.set(xlim=(0, 325), ylim=(0, 520)); b.set_xlabel("DFT (cm$^{-1}$)"); b.set_ylabel("model (cm$^{-1}$)", labelpad=1)
 b.set_title("SeInPbP, model vs DFT", fontsize=7.3, pad=3)
-lg = b.legend(loc="upper left", title="$R^2$ (acoustic), MAE", title_fontsize=6.0, alignment="left", fontsize=6.0, frameon=False, handletextpad=.1, labelspacing=.35, borderaxespad=.2, markerscale=1.4)
+lg = b.legend(loc="upper left", title="$R^2$ (acoustic), MAE", title_fontsize=6.0, alignment="left", fontsize=6.0, frameon=False, handletextpad=0, labelspacing=.2, borderaxespad=.1, borderpad=.1, markerscale=1.4)
 b.text(-.2, 1.2, "(b)", transform=b.transAxes, fontweight="bold", fontsize=9.5)
 # (c–h) 6 Al–Sb vs VASP 3x3
 C = ["TeAlPbSb", "TeAlSnSb", "SeAlSnSb", "SAlSnSb", "SeAlPbSb", "SAlPbSb"]; GP = {"TeAlPbSb": "gapped", "TeAlSnSb": "gapped, excluded"}
@@ -59,7 +59,7 @@ for i, c in enumerate(C):
     Xv = np.concatenate([L1 - (d[s1] - d[0]), L1 + (L3 - (d[s3] - d[202])), L1 + L3 + (L2 - (d[s2] - d[101]))])
     t = np.linspace(0, 1, 101); Fv = np.concatenate([1 - t, 2 - t, 3 - t]); Wv = np.vstack([f[s1], f[s3], f[s2]])
     dd, mm = panel(ax, Xv, Wv, Fv, [0, L1, L1 + L3, L1 + L3 + L2], c); ax.set_ylim(-35, 365)
-    ax.set_title(f"{c} ({GP.get(c, 'gapless').replace('excluded', 'excl.')})\n$R^2$ = {r2(dd.ravel(), mm.ravel()):.3f}, MAE = {np.abs(dd - mm).mean():.1f} cm$^{{-1}}$", fontsize=7.3, pad=3)
+    ax.set_title(f"{c}" + (" (excl.)" if "excluded" in GP.get(c, "") else "") + f"\n$R^2$ = {r2(dd.ravel(), mm.ravel()):.3f}, MAE = {np.abs(dd - mm).mean():.1f} cm$^{{-1}}$", fontsize=7.3, pad=3)
     print(c, r2(dd.ravel(), mm.ravel()), np.abs(dd - mm).mean())
     if i % 3 == 0: ax.set_ylabel("Frequency (cm$^{-1}$)")
     else: ax.set_yticklabels([])

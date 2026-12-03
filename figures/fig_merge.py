@@ -110,7 +110,7 @@ ax.set(xlabel=r"$w_{min}$", ylabel="count", ylim=(0, 60)); ax.legend(loc="upper 
 th = np.arange(0, .86, .05); ax = axs[1]
 ax.plot(th, [np.abs(D.vbo_dft - D.vbo_and)[D.w_min >= t].mean() for t in th], "s-", c="#7F7F7F", ms=3, mfc="w", label="Anderson")
 ax.plot(th, [np.abs(D.vbo_dft - D.vbo_glr)[D.w_min >= t].mean() for t in th], "o-", c="k", ms=3, label="S(contact) model")
-ax.set(xlabel=r"$w_{min}$ threshold", ylabel="VBO MAE (eV)", ylim=(0, .4)); ax.legend(loc="center left", fontsize=8.0)
+ax.set(xlabel=r"$w_{min}$ threshold", ylabel="VBO MAE (eV)", ylim=(0, .5)); ax.legend(loc="upper right", fontsize=8.0, ncol=1)
 ax = axs[2]; bins = [0, .1, .3, .5, .7, 1.01]; acc, cnt_, lb = [], [], []
 for lo, hi in zip(bins[:-1], bins[1:]):
     s = D[(D.p_local >= lo) & (D.p_local < hi)]; acc.append((s.type_glr == s.type_dft).mean()); cnt_.append(len(s)); lb.append(f"{lo:.1f}–{min(hi, 1):.1f}\nn={len(s)}")

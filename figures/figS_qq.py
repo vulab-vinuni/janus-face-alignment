@@ -13,7 +13,7 @@ def cube(fn):
     at = np.array([L[6 + i].split() for i in range(nat)], float); data = np.array(" ".join(L[6 + nat:]).split(), float).reshape(n)
     return data, o, v, at[:, 0].astype(int), at[:, 2:5] * B
 S = pd.read_csv("qqcheck/qq_summary.csv").set_index("id"); prof = np.load("qqcheck/qq_profiles.npz")
-pick = ["H01855", "H10295", "H19643"]; HZ = 11.0; WPX, HPX = 700, 1400; ASP = WPX / HPX
+pick = ["H01855", "H10295", "H19643"]; ISO = 3e-4; HZ = 11.0; WPX, HPX = 700, 1400; ASP = WPX / HPX
 out = {}
 for idn in pick:
     data, o, v, Z, P = cube(f"qqcheck/{idn}/bi/elf.cube"); n = np.array(data.shape); cell = v * n[:, None]
@@ -43,11 +43,20 @@ for idn in pick:
     T = np.tile(dd, (5, 5, 1)); I, J, K = np.meshgrid(np.arange(T.shape[0]) - 2 * m[0], np.arange(T.shape[1]) - 2 * m[1], kz, indexing="ij")
     X = o[None, None, None, :] + I[..., None] * sub * v[0] + J[..., None] * sub * v[1] + K[..., None] * v[2]
     g = pv.StructuredGrid(X[..., 0], X[..., 1], X[..., 2]); g["elf"] = T.ravel(order="F")
-    iso = g.contour([0.75], scalars="elf")
-    for sgn, ax_ in ((1, u), (-1, u), (1, nrm), (-1, nrm)):
-        lim = W if ax_ is u else D
-        iso = iso.clip(normal=sgn * ax_, origin=mid + sgn * ax_ * lim, invert=True)
-    pl.add_mesh(iso, color="#F3E21B", opacity=.55, smooth_shading=True, specular=.3)
+    import os
+    HAVE_CDD = all(os.path.exists(f"qqcheck/{idn}/{x}/rho.cube") for x in ("bi", "L1", "L2"))
+    if HAVE_CDD:
+        dr3 = cube(f"qqcheck/{idn}/bi/rho.cube")[0] - cube(f"qqcheck/{idn}/L1/rho.cube")[0] - cube(f"qqcheck/{idn}/L2/rho.cube")[0]
+        g["cdd"] = np.tile(dr3[::sub, ::sub, :][:, :, kz], (5, 5, 1)).ravel(order="F")
+        surfs = [(g.contour([ISO], scalars="cdd"), "#E8B400"), (g.contour([-ISO], scalars="cdd"), "#21A5C8")]
+    else:
+        surfs = [(g.contour([0.75], scalars="elf"), "#F3E21B")]
+    for iso, colr in surfs:
+        if iso.n_points == 0: continue
+        for sgn, ax_ in ((1, u), (-1, u), (1, nrm), (-1, nrm)):
+            lim = W if ax_ is u else D
+            iso = iso.clip(normal=sgn * ax_, origin=mid + sgn * ax_ * lim, invert=True)
+        pl.add_mesh(iso, color=colr, opacity=.6, smooth_shading=True, specular=.3)
     for r, role, _ in atoms: pl.add_mesh(pv.Sphere(radius=RAD[role] * .62, center=r, theta_resolution=40, phi_resolution=40), color=COL[role], smooth_shading=True, specular=.5, specular_power=30)
     for x in range(len(atoms)):
         for y in range(x + 1, len(atoms)):
@@ -74,27 +83,30 @@ for idn in pick:
     out[idn] = dict(XX=XX, YY=YY, RH=RH, fr=fr, q1p=(-d/2*e1) @ right, q1z=-d/2*e1[2], img=img, elf=elf, Hd=Hd, Wd=Wd, d=d, e1=e1, e2=e2, cell=cell, sgn=sgn_r, u=u, nrm=nrm, zmid=mid[2], q1=ZC[Z[i1]], q2=ZC[Z[j2]], elfmin=line.min(), right=right)
 np.save("v2/_dummy.npy", 0)
 # ---- ghép hình ----
-fig = plt.figure(figsize=(7.2, 8.6)); gs = fig.add_gridspec(len(pick), 3, width_ratios=[1.0, 1.15, 0.85], wspace=.10, hspace=.30)
+fig = plt.figure(figsize=(7.2, 8.6)); gs = fig.add_gridspec(len(pick), 3, width_ratios=[1.15, 0.62, 0.85], wspace=.12, hspace=.34)
 for r, idn in enumerate(pick):
     D_ = out[idn]; s = S.loc[idn]
-    a0 = fig.add_subplot(gs[r, 0]); a0.imshow(D_["img"], extent=[-HZ * ASP, HZ * ASP, -HZ, HZ], aspect="equal", interpolation="lanczos")
-    a0.set_ylim(-HZ, HZ); a0.set_xticks([]); a0.set_ylabel("z (Å)"); a0.text(-0.34, 1.0, 'abc'[r], transform=a0.transAxes, va="bottom", ha="left", fontweight="bold", fontsize=10)
+    a0 = fig.add_subplot(gs[r, 1]); a0.imshow(D_["img"], extent=[-HZ * ASP, HZ * ASP, -HZ, HZ], aspect="equal", interpolation="lanczos")
+    a0.set_ylim(-HZ, HZ); a0.set_xticks([]); a0.set_ylabel("z (Å)")
     # bộ chỉ hướng a, b, c chiếu lên mặt phẳng ảnh (ngang = right, đứng = z)
-    ox, oy, Lr = -HZ * ASP + 2.6, -HZ + 1.4, 1.4
-    for vec, lab, c in ((D_["cell"][0], "a", "#C0392B"), (D_["cell"][1], "b", "#27AE60"), (np.array([0, 0, 1.]), "c", "#2F5DA8")):
+    ins = a0.inset_axes([0.45, -0.25, 0.75, 0.24]); ins.set_xlim(-0.5, 1.7); ins.set_ylim(-0.15, 1.25); ins.set_aspect("equal"); ins.axis("off")
+    ox_ = 0.3
+    for vec, lab, c, dx in ((D_["cell"][0], "a", "#C0392B", 0.0), (D_["cell"][1], "b", "#27AE60", 0.0), (np.array([0, 0, 1.]), "c", "#2F5DA8", 0.0)):
         e = vec / np.linalg.norm(vec); px, py = e @ D_["right"], e[2]
-        if np.hypot(px, py) < .15: a0.plot(ox, oy, "o", ms=3, c=c); a0.text(ox + .25, oy + .25, lab, color=c, fontsize=7, fontweight="bold"); continue
-        a0.annotate("", (ox + Lr * px, oy + Lr * py), (ox, oy), arrowprops=dict(arrowstyle="-|>", color=c, lw=1.1, mutation_scale=7))
-        a0.text(ox + 1.25 * Lr * px, oy + 1.25 * Lr * py, lab, color=c, fontsize=7, fontweight="bold", ha="center", va="center")
+        if np.hypot(px, py) < .2:
+            ins.plot(ox_ - .3, .0, "o", ms=4, mfc="white", mec=c, mew=1.0); ins.plot(ox_ - .3, .0, ".", ms=2.5, c=c); ins.text(ox_ - .3, .3, lab, color=c, fontsize=7, fontweight="bold", ha="center", va="center"); continue
+        L_ = 0.85; ins.annotate("", (ox_ + L_ * px, L_ * py), (ox_, 0), arrowprops=dict(arrowstyle="-|>", color=c, lw=1.3, mutation_scale=9, shrinkA=0, shrinkB=0))
+        ins.text(ox_ + 1.15 * L_ * px, 1.1 * L_ * py if abs(py) > .3 else .18, lab, color=c, fontsize=7, fontweight="bold", ha="center", va="center")
+    hid = [lab for vec, lab in ((D_["cell"][0], "a"), (D_["cell"][1], "b")) if np.hypot((vec / np.linalg.norm(vec)) @ D_["right"], 0) < .2]
     # lát hình thoi: trục dọc = e1 (Q1→Q2), trục ngang = e2
-    a1 = fig.add_subplot(gs[r, 1]); Hd, Wd = D_["Hd"], D_["Wd"]; XX, YY, RH = D_["XX"], D_["YY"], D_["RH"]
+    a1 = fig.add_subplot(gs[r, 0]); Hd, Wd = D_["Hd"], D_["Wd"]; XX, YY, RH = D_["XX"], D_["YY"], D_["RH"]
     im = a1.pcolormesh(XX, YY, D_["elf"], cmap="jet", vmin=0, vmax=1, shading="gouraud", rasterized=True)
     a1.add_patch(Polygon(RH, closed=True, fc="none", ec="k", lw=.8)); a1.set_aspect("equal"); a1.axis("off")
     xr = np.abs(RH[:, 0]).max(); yr = np.abs(RH[:, 1]).max(); a1.set_xlim(-xr * 1.08, xr * 1.08); a1.set_ylim(-yr * 1.75, yr * 1.12)
     e1 = D_["e1"]; p1 = np.array([(-D_["d"] / 2 * e1) @ D_["right"], -D_["d"] / 2 * e1[2]])
     for p_, lab in ((p1, D_["q1"]), (-p1, D_["q2"])): a1.text(p_[0] + .35, p_[1] - .05, lab, fontsize=7.5, va="center", ha="left", color="w", fontweight="bold")
     tilt = np.degrees(np.arccos(abs(e1[2])))
-    a1.set_title(f"{s.L1}/{s.L2} (QQ)", fontsize=7.5, pad=2)
+    a1.set_title(f"{s.L1}/{s.L2} (QQ)", fontsize=7.5, pad=2); a1.text(-0.08, 1.0, "abc"[r], transform=a1.transAxes, va="bottom", ha="left", fontweight="bold", fontsize=10)
     a1.text(xr * 1.05, -yr * 1.05, f"{D_['q1']}–{D_['q2']}: {D_['d']:.2f} Å\nELF$_{{min}}$ = {s.ELF_min:.2f}\n∠(Q–Q, c) = {tilt:.0f}°", fontsize=6.8, va="top", ha="right")
     # chỉ hướng: c đứng, ngang = hướng trong mặt phẳng ghi theo chỉ số tinh thể
     fr = D_["fr"]
@@ -106,12 +118,12 @@ for r, idn in enumerate(pick):
     a1.annotate("", (ox + L, oy), (ox, oy), arrowprops=dict(arrowstyle="-|>", color="k", lw=1.0, mutation_scale=7)); a1.text(ox + L * 1.15, oy, lab.replace("-", "−"), fontsize=6.5, va="center")
     # Δρ(z)
     a2 = fig.add_subplot(gs[r, 2], sharey=a0); zp, dr = prof[idn][:, 0] - D_["zmid"], prof[idn][:, 1] * 1e3
-    a2.fill_betweenx(zp, 0, dr, where=dr > 0, color="#C0392B", alpha=.55, lw=0); a2.fill_betweenx(zp, 0, dr, where=dr < 0, color="#2F5DA8", alpha=.55, lw=0)
+    a2.fill_betweenx(zp, 0, dr, where=dr > 0, color="#E8B400", alpha=.7, lw=0); a2.fill_betweenx(zp, 0, dr, where=dr < 0, color="#21A5C8", alpha=.7, lw=0)
     a2.plot(dr, zp, c="k", lw=.7); a2.axvline(0, c="k", lw=.5); a2.axhline(0, c="#888", lw=.5, ls=":"); a2.tick_params(labelleft=False)
     mm = np.abs(dr[np.abs(zp) < HZ]).max(); a2.set_xlim(-1.15 * mm, 1.15 * mm); a2.set_xlabel(r"$\Delta\bar\rho$ (10$^{-3}$ e/bohr$^3$)")
 from matplotlib.lines import Line2D
-fig.legend([Line2D([], [], marker="o", ls="", mfc=COL[k], mec="none", ms=6) for k in "XAMQ"] + [Line2D([], [], marker="s", ls="", mfc="#F3E21B", mec="none", alpha=.7, ms=7)],
-           ["X (S/Se/Te)", "A (Al/Ga/In)", "M (Si/Ge/Sn/Pb)", "Q (P/As/Sb)", "ELF = 0.75"], loc="upper left", bbox_to_anchor=(0.10, 0.955), ncol=3, frameon=False, fontsize=7, handletextpad=.2, columnspacing=.7)
-cax = fig.add_axes([0.66, 0.925, 0.22, 0.011]); cb = fig.colorbar(im, cax=cax, orientation="horizontal"); cb.set_label("ELF", fontsize=7.5, labelpad=1); cb.ax.tick_params(labelsize=6.5, top=True, labeltop=True, bottom=False, labelbottom=False)
+fig.legend([Line2D([], [], marker="o", ls="", mfc=COL[k], mec="none", ms=6) for k in "XAMQ"] + ([Line2D([], [], marker="s", ls="", mfc="#E8B400", mec="none", ms=7), Line2D([], [], marker="s", ls="", mfc="#21A5C8", mec="none", ms=7)] if HAVE_CDD else [Line2D([], [], marker="s", ls="", mfc="#F3E21B", mec="none", alpha=.7, ms=7)]),
+           ["X (S/Se/Te)", "A (Al/Ga/In)", "M (Si/Ge/Sn/Pb)", "Q (P/As/Sb)"] + (["accumulation", "depletion"] if HAVE_CDD else ["ELF = 0.75"]), loc="upper left", bbox_to_anchor=(0.40, 0.965), ncol=3, frameon=False, fontsize=7, handletextpad=.2, columnspacing=.7)
+cax = fig.add_axes([0.14, 0.935, 0.20, 0.011]); cb = fig.colorbar(im, cax=cax, orientation="horizontal"); cb.set_label("ELF", fontsize=7.5, labelpad=1); cb.ax.tick_params(labelsize=6.5, top=True, labeltop=True, bottom=False, labelbottom=False)
 fig.savefig("figS_qq.pdf", bbox_inches="tight", dpi=300); fig.savefig("figS_qq.png", bbox_inches="tight", dpi=180)
 for k in pick: print(k, out[k]["sgn"], round(out[k]["d"], 3), round(out[k]["elfmin"], 3))

@@ -93,7 +93,7 @@ for p, q in [(a0, a1), (a1, a2), (a2, a3), (a3, a4)]:
 
 # ---------------- lane 2: DFT ----------------
 lane(1, "Explicit DFT heterostructures", C2, T2)
-b1 = card(1, 1, "832", "relaxed with PBE+D3(BJ)\nin the lowest-energy stacking", C2,
+b1 = card(1, 1, "832", "PBE+D3(BJ) relaxed,\nlowest-energy stacking", C2,
           bar=[(40 / 832, "#9CA3AF"), (792 / 832, C2)], note="40 pilot (6 stackings) + 792 stratified")
 b2 = card(1, 2, "599", "fitting set:\nboth layers gapped", C2,
           bar=[(161 / 599, TY["I"]), (369 / 599, TY["II"]), (69 / 599, TY["III"])], note=None)
@@ -135,7 +135,7 @@ bx, by, bw, bh = rx + 2.4, ry + 1.9, rw - 4.8, 1.5
 s = 0.0
 for (n, lab), c in zip(parts, REP):
     ax.add_patch(Rectangle((bx + s * bw, by), n / 1099 * bw, bh, fc=c, ec="white", lw=0.3, zorder=5)); s += n / 1099
-ax.text(bx, ry + 4.9, "832 main \u00b7 200 pilot \u00b7 60 blind \u00b7 7 other", ha="left", va="center", fontsize=5.6, color=SUB, zorder=5)
+ax.text(bx - 1.7, ry + 4.9, "832 main, 200 pilot, 60 blind, 7 other", ha="left", va="center", fontsize=5.6, color=SUB, zorder=5)
 
 # ---------------- cross-lane links ----------------
 hlink(a1, b1, "selected", C1)
