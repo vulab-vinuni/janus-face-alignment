@@ -207,11 +207,11 @@ W.add_patch(Circle((HX, HY), HR - .9, fc="white", ec="none", zorder=3))
 W.text(HX, HY + 3.0, "models", ha="center", va="center", fontweight="bold", color=INK, zorder=4)
 W.text(HX - 6.0, HY - .9, "1  S(contact)\n2  ML correction\n3  classifier", ha="left", va="center", linespacing=1.15, color=INK, zorder=4)
 outs = [("Interface dipole  (1 + 2)", 27.5, "r² = 0.94 (CV)"), ("Hybridization regime  (3)", 17.5, "AUC = 0.87 (CV)"), ("Alignment type  (1–3)", 7.5, "1 105 confident (of 6 212)")]
-W.plot([HX + HR, 46.0], [HY, HY], c="#7A8494", lw=.9, zorder=2); W.plot([46.0, 46.0], [outs[0][1], outs[2][1]], c="#7A8494", lw=.9, zorder=2)
+W.plot([HX + HR, 45.0], [HY, HY], c="#7A8494", lw=.9, zorder=2); W.plot([45.0, 45.0], [outs[0][1], outs[2][1]], c="#7A8494", lw=.9, zorder=2)
 T = pd.read_csv("train_oof.csv"); D = pd.read_csv("../ana2/all/pred_final.csv"); A = pd.read_csv("pred7796_hyb.csv"); A = A[A.conf]
 for k, (name, y, stat) in enumerate(outs):
-    elbow([(46.0, y), (49.8, y)])
-    ax = fig.add_axes([0.50, (y - 4.2) / 83.333, 0.085, 8.4 / 83.333]); ax.tick_params(labelsize=5.6, length=1.8, pad=1); ax.minorticks_on()
+    elbow([(45.0, y), (47.8, y)])
+    ax = fig.add_axes([0.48, (y - 4.2) / 83.333, 0.085, 8.4 / 83.333]); ax.tick_params(labelsize=5.6, length=1.8, pad=1); ax.minorticks_on()
     if k == 0:
         for cc, col in (("XX", "#2F6DB5"), ("QX", "#D46A9F"), ("QQ", "#5A5A5A")):
             d = T[T.contact == cc]; ax.scatter(d.oof_hyb, d.eVh_B, s=.8, c=col, lw=0)
@@ -223,9 +223,9 @@ for k, (name, y, stat) in enumerate(outs):
             d = A[A.type_hyb == t]; ax.scatter(d.dE.abs(), d.Eg1 + d.Eg2, s=.5, c=TY[t], lw=0)
         ax.set_xlim(0, 2.5)
     ax.set_xticklabels([]); ax.set_yticklabels([])
-    W.text(59.3, y + 1.4, name, fontsize=8.0, fontweight="bold", color=INK, va="center"); W.text(59.3, y - 1.4, stat, fontsize=7.5, color=MUTE, va="center")
-    elbow([(77.6, y), (78.0, y)], head=False)
-W.plot([78.0, 78.0], [outs[0][1], outs[2][1]], c="#7A8494", lw=.9, zorder=2); elbow([(78.0, HY), (78.7, HY)])
+    W.text(57.3, y + 1.4, name, fontsize=8.0, fontweight="bold", color=INK, va="center"); W.text(57.3, y - 1.4, stat, fontsize=7.5, color=MUTE, va="center")
+    elbow([(76.0, y), (76.4, y)], head=False)
+W.plot([76.4, 76.4], [outs[0][1], outs[2][1]], c="#7A8494", lw=.9, zorder=2); elbow([(76.4, HY), (78.7, HY)])
 # ---------- validation card (table)
 x0, y0, w, h = 78.7, 3.0, 19.2, 28.4
 W.add_patch(FancyBboxPatch((x0, y0), w, h, boxstyle="round,pad=0,rounding_size=1.0", fc="white", ec="#8E44AD", lw=.9, zorder=3))
