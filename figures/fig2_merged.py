@@ -97,7 +97,7 @@ def _boldticks(fig):
 
 
 from glr import r2
-CC = {"XX": "#1F4E9C", "QX": "#14946A", "QQ": "#C0392B"}
+CC = {"XX": "#2F5DA8", "QX": "#2E9E62", "QQ": "#C0392B"}
 def nomx(ax): ax.tick_params(axis="x", which="minor", bottom=False, top=False)
 FS = 9
 gb = fig.add_gridspec(1, 3, left=.08, right=.99, top=.255, bottom=.05, wspace=.45, width_ratios=[1, 1.4, 1])

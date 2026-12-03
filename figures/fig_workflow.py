@@ -213,11 +213,11 @@ for k, (name, y, stat) in enumerate(outs):
     elbow([(45.0, y), (47.8, y)])
     ax = fig.add_axes([0.48, (y - 4.2) / 83.333, 0.085, 8.4 / 83.333]); ax.tick_params(labelsize=5.6, length=1.8, pad=1); ax.minorticks_on()
     if k == 0:
-        for cc, col in (("XX", "#2F6DB5"), ("QX", "#D46A9F"), ("QQ", "#5A5A5A")):
+        for cc, col in (("XX", "#2F5DA8"), ("QX", "#2E9E62"), ("QQ", "#C0392B")):
             d = T[T.contact == cc]; ax.scatter(d.oof_hyb, d.eVh_B, s=.8, c=col, lw=0)
         ax.plot([-.8, .8], [-.8, .8], c="k", lw=.5); ax.set_xlim(-.8, .8); ax.set_ylim(-.8, .8)
     elif k == 1:
-        ax.hist(D.w_min[D.contact == "XX"], bins=12, color="#2F6DB5", alpha=.6); ax.hist(D.w_min[D.contact == "QQ"], bins=12, color="#5A5A5A", alpha=.6)
+        ax.hist(D.w_min[D.contact == "XX"], bins=12, color="#2F5DA8", alpha=.6); ax.hist(D.w_min[D.contact == "QQ"], bins=12, color="#C0392B", alpha=.6)
     else:
         for t in ("I", "II", "III"):
             d = A[A.type_hyb == t]; ax.scatter(d.dE.abs(), d.Eg1 + d.Eg2, s=.5, c=TY[t], lw=0)

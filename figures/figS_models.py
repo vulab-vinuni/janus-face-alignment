@@ -5,7 +5,7 @@ T=pd.read_csv("train_oof.csv"); loc=(T.p_local>=.3).values
 def eg(eVh):
     v1=-T.Eg1/2; c1=T.Eg1/2; v2=T.dE-eVh-T.Eg2/2; return (np.minimum(c1,v2+T.Eg2)-np.maximum(v1,v2)).values
 M=[("Anderson","oof_and",None),("midgap",None,T.dE.values),("sLR, global S","oof_slr",None),("gLR, S(contact)","oof_glrc",None)]
-TC={"I":"#7B3FA0","II":"#12938F","III":"#A61B1B"}; CC={"XX":"#2F6DB5","QX":"#D46A9F","QQ":"#5A5A5A"}
+TC={"I":"#7B3FA0","II":"#12938F","III":"#A61B1B"}; CC={"XX":"#2F5DA8","QX":"#2E9E62","QQ":"#C0392B"}
 fig,A=plt.subplots(2,4,figsize=(7.3,3.9),gridspec_kw=dict(wspace=.38,hspace=.42))
 for k,(nm,col,val) in enumerate(M):
     p=T[col].values if col else val; ax=A[0,k]
