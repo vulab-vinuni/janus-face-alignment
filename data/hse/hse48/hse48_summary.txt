@@ -1,0 +1,12 @@
+VASP-PBE vs QE (paper): dE r=0.998 MAE 0.051 eV; eVh r=0.992 MAE 0.041 eV; type agrees 39/48
+type pbe -> hse: unchanged 31/48; for PBE margin > 0.1 eV 24/34
+type pbesoc -> hsesoc: unchanged 8/12; for PBE margin > 0.1 eV 2/4
+type pbe -> hsesoc: unchanged 9/12; for PBE margin > 0.1 eV 9/11
+monolayer-propagated HSE06 prediction (recorded before the runs) correct: 34/48
+Fig. 2a contacts: H15456 XX pbe:II hse:II pbesoc:II hsesoc:II; H15457 QX pbe:III hse:II pbesoc:III hsesoc:III; H15458 QX pbe:I hse:II pbesoc:I hsesoc:II; H15459 QQ pbe:III hse:I pbesoc:III hsesoc:II
+
+screening factor S = 1 - sum(dE*eVh)/sum(dE^2) per contact class (95% CI, pair bootstrap):
+  pbe      XX: 0.72 (0.66-0.79) n=16  QX: 0.65 (0.57-0.71) n=16  QQ: 0.51 (0.46-0.56) n=16
+  hse      XX: 0.87 (0.79-0.94) n=16  QX: 0.76 (0.68-0.83) n=16  QQ: 0.60 (0.54-0.66) n=16
+  pbesoc   XX: 0.74 (0.69-0.82) n=5  QX: 0.65 (0.47-0.80) n=6  QQ: 0.55 (0.50-0.57) n=5
+  hsesoc   XX: 0.86 (0.80-0.92) n=4  QX: 0.76 (0.70-0.89) n=5  QQ: 0.52 (0.47-0.80) n=3
