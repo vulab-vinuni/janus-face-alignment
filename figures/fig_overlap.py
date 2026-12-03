@@ -17,7 +17,8 @@ def Sci(g, x="dE", y="eVh_B"):
     S = lambda h: 1 - (h[x] @ h[y]) / (h[x] @ h[x]); pp = g.pair.values; up = np.unique(pp)
     bs = [S(g.iloc[np.concatenate([np.where(pp == q)[0] for q in rng.choice(up, len(up))])]) for _ in range(2000)]
     return S(g), np.percentile(bs, 2.5), np.percentile(bs, 97.5)
-fig, ax = plt.subplots(1, 2, figsize=(120 / 25.4, 55 / 25.4), gridspec_kw=dict(width_ratios=[1, 1.25], wspace=0.55))
+plt.rcParams.update({"font.size": 10, "axes.labelsize": 10, "xtick.labelsize": 9.5, "ytick.labelsize": 9.5, "legend.fontsize": 9})
+fig, ax = plt.subplots(1, 2, figsize=(164 / 25.4, 80 / 25.4), gridspec_kw=dict(width_ratios=[1, 1.25], wspace=0.55))
 # a: image plane by face element
 el = lambda n, k: __import__("re").findall(r"[A-Z][a-z]?", n)[k]
 X108 = M.loc[[n for n in M.index if "_" not in n]]
@@ -25,10 +26,10 @@ for k, (grp, col, lab) in enumerate([(["S", "Se", "Te"], "#1F4E9C", "chalcogen f
     for j, e in enumerate(grp):
         v = X108[[el(n, 0 if k == 0 else 3) == e for n in X108.index]]["zX" if k == 0 else "zQ"]
         x = j + 0.18 * (1 if k else -1)
-        ax[0].errorbar(x, v.mean(), yerr=v.std(), fmt="o", ms=4, color=col, capsize=2, lw=0.8, label=lab if j == 0 else None)
-        ax[0].text(x, v.mean() + v.std() + 0.03, e, ha="center", va="bottom", fontsize=6, color=col)
+        ax[0].errorbar(x, v.mean(), yerr=v.std(), fmt="o", ms=5.5, color=col, capsize=2, lw=0.8, label=lab if j == 0 else None)
+        ax[0].text(x, v.mean() + v.std() + 0.03, e, ha="center", va="bottom", fontsize=9, color=col)
 ax[0].set_xticks([0, 1, 2]); ax[0].set_xticklabels(["row 3", "row 4", "row 5"]); ax[0].set_ylabel(r"image plane $z_\mathrm{im}$ (Å)")
-ax[0].set_ylim(0.9, 1.95); ax[0].set_xlim(-0.5, 2.5); ax[0].legend(frameon=False, fontsize=6, loc="upper left")
+ax[0].set_ylim(0.9, 1.95); ax[0].set_xlim(-0.5, 2.5); ax[0].legend(frameon=False, fontsize=9, loc="upper left")
 # b: S model vs DFT
 pts = []
 for c, lab in (("XX", "XX"), ("QX", "XQ"), ("QQ", "QQ")):
@@ -49,21 +50,21 @@ for k, (lab, fam) in enumerate(order):
     lo, hi = max(r.lo, XL[0]), min(r.hi, XL[1])
     ax[1].plot([lo, hi], [yy, yy], c=col, lw=1.0, solid_capstyle="butt")
     if r.hi > XL[1]: ax[1].plot(XL[1], yy, marker=">", ms=3, c=col)
-    ax[1].plot(r.S, yy, "o", ms=4.5, c=col, zorder=3)
-    ax[1].plot(r.Sm, yy, "D", ms=4, mfc="white", mec="#C0392B", mew=1.0, zorder=4)
-    ax[1].text(1.045, yy, f"{r.ov:+.2f}", va="center", ha="left", fontsize=6, transform=ax[1].get_yaxis_transform())
-ax[1].text(1.045, -1.0, "ov (Å)", va="center", ha="left", fontsize=6, transform=ax[1].get_yaxis_transform())
+    ax[1].plot(r.S, yy, "o", ms=6, c=col, zorder=3)
+    ax[1].plot(r.Sm, yy, "D", ms=5.5, mfc="white", mec="#C0392B", mew=1.0, zorder=4)
+    ax[1].text(1.045, yy, f"{r.ov:+.2f}", va="center", ha="left", fontsize=9, transform=ax[1].get_yaxis_transform())
+ax[1].text(1.045, -1.6, "ov (Å)", va="center", ha="left", fontsize=9, transform=ax[1].get_yaxis_transform())
 labs = [l.split(" ", 1)[1] if " " in l else l for l, f in order]
-ax[1].set_yticks(ypos); ax[1].set_yticklabels(labs); ax[1].invert_yaxis(); ax[1].set_xlim(*XL); ax[1].set_ylim(ypos[-1] + 0.8, -1.6)
+ax[1].set_yticks(ypos); ax[1].set_yticklabels(labs); ax[1].invert_yaxis(); ax[1].set_xlim(*XL); ax[1].set_ylim(ypos[-1] + 0.8, -2.3)
 ax[1].tick_params(axis="y", length=0)
 for fam in ("X–A–M–Q", "BiTeI", "L4", "MXY"):
     ys = ypos[[f == fam for l, f in order]]
-    ax[1].text(-0.21, ys.mean(), fam, transform=ax[1].get_yaxis_transform(), rotation=90, va="center", ha="center", fontsize=6,
+    ax[1].text(-0.21, ys.mean(), fam, transform=ax[1].get_yaxis_transform(), rotation=90, va="center", ha="center", fontsize=9,
                color="#1F4E9C" if fam == "X–A–M–Q" else "#12938F")
     if fam != "X–A–M–Q": ax[1].axhline(ys.min() - 0.85, c="0.85", lw=0.5)
 ax[1].set_xlabel(r"screening factor $S$")
-ax[1].plot([], [], "o", c="0.3", ms=4.5, label="DFT (95% CI)"); ax[1].plot([], [], "D", mfc="white", mec="#C0392B", ms=4, label=r"model $0.66-0.21\,$ov")
-ax[1].legend(frameon=False, fontsize=6, loc="upper left", bbox_to_anchor=(0.0, 1.0), ncol=2, handletextpad=0.3, columnspacing=1.0)
-for k, a_ in enumerate(ax): a_.text(-0.22, 1.02, "ab"[k], transform=a_.transAxes, fontweight="bold", fontsize=8)
+ax[1].plot([], [], "o", c="0.3", ms=6, label="DFT (95% CI)"); ax[1].plot([], [], "D", mfc="white", mec="#C0392B", ms=5.5, label=r"model $0.66-0.21\,$ov")
+ax[1].legend(frameon=False, fontsize=9, loc="upper left", bbox_to_anchor=(0.0, 1.0), ncol=2, handletextpad=0.3, columnspacing=1.0)
+for k, a_ in enumerate(ax): a_.text(-0.22, 1.02, "ab"[k], transform=a_.transAxes, fontweight="bold", fontsize=11)
 fig.savefig("fig_overlap.pdf", bbox_inches="tight"); fig.savefig("fig_overlap.png", dpi=250, bbox_inches="tight")
 print(P.round(2).to_string(index=False)); print("a=%.3f b=%.3f"%(a,b))
