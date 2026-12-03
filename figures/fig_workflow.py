@@ -113,7 +113,7 @@ def _ar(x, y0_, y1_, col): a2.annotate("", xy=(x, y1_), xytext=(x, y0_), arrowpr
 _ar(.32, 0, vbm, cX); a2.text(.2, -3.0, r"$\mathrm{IP_X}$", ha="right", va="center", fontsize=7.5, color=cX)
 _ar(1.0, 0, cbm, cX); a2.text(1.1, -1.6, r"$\mathrm{EA_X}$", ha="left", va="center", fontsize=7.5, color=cX)
 _ar(2.85, dV, cbm, cQ); a2.text(2.97, -1.3, r"$\mathrm{EA_Q}$", ha="left", va="center", fontsize=7.5, color=cQ)
-_ar(3.9, dV, vbm, cQ); a2.text(4.02, -2.9, r"$\mathrm{IP_Q}$", ha="left", va="center", fontsize=7.5, color=cQ)
+_ar(4.25, dV, vbm, cQ); a2.text(4.37, -2.9, r"$\mathrm{IP_Q}$", ha="left", va="center", fontsize=7.5, color=cQ)
 a2.plot([L1, 4.75], [0, 0], c=cX, ls=":", lw=.6); _ar(4.7, 0, dV, "k")
 a2.text(4.8, dV / 2, r"$\mathrm{\Delta E_{vac}}$", ha="left", va="center", fontsize=7.5)
 a2.set_xlim(-.5, 6.5); a2.set_ylim(-6.5, 1.9)
