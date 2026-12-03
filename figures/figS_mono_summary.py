@@ -8,7 +8,7 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.linewid
 R = "/home/claude/janus-face-alignment/data/"
 REP = ["SeAlSnAs", "SeInPbP", "SAlSiAs", "TeAlPbSb"]
 RED, BLUE = "#C0392B", "#2E5BB8"
-fig = plt.figure(figsize=(7.2, 7.6)); gs = fig.add_gridspec(2, 4, hspace=.32, wspace=.12, top=.965, bottom=.40, left=.08, right=.99); g2 = fig.add_gridspec(1, 4, wspace=.55, top=.31, bottom=.065, left=.08, right=.99)
+fig = plt.figure(figsize=(7.2, 7.6)); gs = fig.add_gridspec(2, 4, hspace=.32, wspace=.12, top=.93, bottom=.40, left=.08, right=.99); g2 = fig.add_gridspec(1, 4, wspace=.55, top=.31, bottom=.065, left=.08, right=.99)
 for k, nm in enumerate(REP):
     a = fig.add_subplot(gs[0, k]); X, Y, n, Eg, tk, flat = load(f"{B}/{nm}_M")
     if Eg > 0: a.axhspan(0, Eg, color="0.92", zorder=0)
@@ -16,7 +16,7 @@ for k, nm in enumerate(REP):
     if flat is not None: a.axhline(flat, color="0.55", ls="--", lw=.7)
     for v in tk[1:-1]: a.axvline(v, color="0.75", lw=.5)
     a.set_xticks(tk); a.set_xticklabels(["M", "Γ", "K", "M"]); a.set_xlim(X[0], X[-1]); a.set_ylim(-3, 3)
-    a.set_title(f"{nm} ($E_g$ = {Eg:.2f} eV)" if Eg >= .005 else f"{nm} (semimetal)", fontsize=7.5, pad=3)
+    a.set_title(f"{nm}\n($E_g$ = {Eg:.2f} eV)" if Eg >= .005 else f"{nm}\n(semimetal)", fontsize=7.5, pad=3)
     if k == 0: a.set_ylabel(r"$E-E_\mathrm{VBM}$ (eV)")
     else: a.set_yticklabels([])
     a._plab = "abcd"[k]

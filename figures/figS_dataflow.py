@@ -99,9 +99,9 @@ b2 = card(1, 2, "599", "fitting set:\nboth layers gapped", C2,
           bar=[(161 / 599, TY["I"]), (369 / 599, TY["II"]), (69 / 599, TY["III"])], note=None)
 # type legend under the 599 bar
 bx = b2[0] + 2.4; by = b2[1] + 4.9
-for lab, n, x in [("I", 161, 0.0), ("II", 369, 15.5), ("III", 69, 32.0)]:
+for lab, n, x in [("I", 161, 0.0), ("II", 369, 12.5), ("III", 69, 26.0)]:
     ax.add_patch(Rectangle((bx + x, by - 0.55), 1.6, 1.1, fc=TY[lab], ec="none", zorder=5))
-    ax.text(bx + x + 2.3, by, f"type {lab}: {n}", ha="left", va="center", fontsize=5.8, color=SUB, zorder=5)
+    ax.text(bx + x + 2.3, by, f"{lab}: {n}", ha="left", va="center", fontsize=5.8, color=SUB, zorder=5)
 b3 = card(1, 3, "543", "both monolayers still\ngapped with SOC", C2, bar=[(543 / 599, C2)], note="91% of 599")
 vlink(b1, b2, C2); vlink(b2, b3, C2)
 ax.text(LX[1] + PAD + 0.5, ROW[0] + CH - 1.0,
@@ -135,9 +135,7 @@ bx, by, bw, bh = rx + 2.4, ry + 1.9, rw - 4.8, 1.5
 s = 0.0
 for (n, lab), c in zip(parts, REP):
     ax.add_patch(Rectangle((bx + s * bw, by), n / 1099 * bw, bh, fc=c, ec="white", lw=0.3, zorder=5)); s += n / 1099
-for (n, lab), c, name, off in zip(parts, REP, ["main", "pilot", "blind", "other"], [0.0, 12.5, 25.5, 36.5]):
-    ax.add_patch(Rectangle((bx + off, ry + 4.35), 1.6, 1.1, fc=c, ec="none", zorder=5))
-    ax.text(bx + off + 2.2, ry + 4.9, f"{lab} {name}", ha="left", va="center", fontsize=5.6, color=SUB, zorder=5)
+ax.text(bx, ry + 4.9, "832 main \u00b7 200 pilot \u00b7 60 blind \u00b7 7 other", ha="left", va="center", fontsize=5.6, color=SUB, zorder=5)
 
 # ---------------- cross-lane links ----------------
 hlink(a1, b1, "selected", C1)

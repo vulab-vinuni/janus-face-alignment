@@ -98,7 +98,7 @@ ax.set(ylabel=r"$E_g^{layer}-E_g^{mono}$ (eV)")
 for k, a in enumerate(axs): lab(a, "abcdef"[k], -.08 if k == 0 else -.3)
 _boldticks(fig); fig.savefig("fig3m.pdf", bbox_inches="tight"); fig.savefig("fig/fig3m.png", bbox_inches="tight")
 # ================= Figure 4: hybridization, ML and validation (2 x 3) =================
-figM = plt.figure(figsize=(7.3, 6.0)); gM = figM.add_gridspec(2, 2, wspace=.30, hspace=.42)
+figM = plt.figure(figsize=(7.3, 6.9)); gM = figM.add_gridspec(2, 2, wspace=.32, hspace=.55)
 figS = plt.figure(figsize=(7.3, 5.0)); gS = figS.add_gridspec(2, 6, wspace=1.45, hspace=.6)
 axs = [figM.add_subplot(gM[0, 0]), figS.add_subplot(gS[0, 0:2]), figM.add_subplot(gM[0, 1]), figS.add_subplot(gS[0, 2:4]), figS.add_subplot(gS[0, 4:6]),
        figS.add_subplot(gS[1, 1:3]), figM.add_subplot(gM[1, 0]), figM.add_subplot(gM[1, 1]), figS.add_subplot(gS[1, 3:5])]
@@ -110,15 +110,15 @@ ax.set(xlabel=r"$w_{min}$", ylabel="count", ylim=(0, 60)); ax.legend(loc="upper 
 th = np.arange(0, .86, .05); ax = axs[1]
 ax.plot(th, [np.abs(D.vbo_dft - D.vbo_and)[D.w_min >= t].mean() for t in th], "s-", c="#7F7F7F", ms=3, mfc="w", label="Anderson")
 ax.plot(th, [np.abs(D.vbo_dft - D.vbo_glr)[D.w_min >= t].mean() for t in th], "o-", c="k", ms=3, label="S(contact) model")
-ax.set(xlabel=r"$w_{min}$ threshold", ylabel="VBO MAE (eV)", ylim=(0, .4)); ax.legend(loc="lower left", fontsize=8.0)
+ax.set(xlabel=r"$w_{min}$ threshold", ylabel="VBO MAE (eV)", ylim=(0, .4)); ax.legend(loc="center left", fontsize=8.0)
 ax = axs[2]; bins = [0, .1, .3, .5, .7, 1.01]; acc, cnt_, lb = [], [], []
 for lo, hi in zip(bins[:-1], bins[1:]):
-    s = D[(D.p_local >= lo) & (D.p_local < hi)]; acc.append((s.type_glr == s.type_dft).mean()); cnt_.append(len(s)); lb.append(f"{lo:.1f}–{min(hi, 1):.1f}")
+    s = D[(D.p_local >= lo) & (D.p_local < hi)]; acc.append((s.type_glr == s.type_dft).mean()); cnt_.append(len(s)); lb.append(f"{lo:.1f}–{min(hi, 1):.1f}\nn={len(s)}")
 import matplotlib.cm as _cm
 ax.bar(range(5), acc, .65, color=[_cm.Greens(v) for v in np.linspace(.3, .85, 5)], edgecolor="none")
-for j, (a_, n_) in enumerate(zip(acc, cnt_)): ax.text(j, a_ + .02, f"{a_:.2f}", ha="center", fontsize=8); ax.text(j, .03, f"n = {n_}", ha="center", fontsize=7, color="white" if j > 1 else "k")
+for j, (a_, n_) in enumerate(zip(acc, cnt_)): ax.text(j, a_ + .02, f"{a_:.2f}", ha="center", fontsize=8)
 ax.axhline((T.type_dft == "II").mean(), c="k", ls="--", lw=.8, label=f"always type II ({(T.type_dft == 'II').mean():.2f})"); ax.legend(loc="upper left", frameon=False, handlelength=1.6)
-ax.set_xticks(range(5)); ax.set_xticklabels(lb, rotation=35, fontsize=8); nomx(ax); ax.set(ylim=(0, 1.12), xlabel=r"predicted P($w_{min}\geq0.6$)", ylabel="type accuracy")
+ax.set_xticks(range(5)); ax.set_xticklabels(lb, fontsize=8); nomx(ax); ax.set(ylim=(0, 1.12), xlabel=r"predicted P($w_{min}\geq0.6$)", ylabel="type accuracy")
 ax = axs[3]
 for c in ("XX", "QX", "QQ"):
     d = T[T.contact == c]; ax.scatter(d.oof_hyb, d.eVh_B, s=4, c=C[c], alpha=.7, lw=0, label=LB[c])
@@ -147,7 +147,7 @@ ax.scatter(Ah.dE.abs(), Ah.Eg1 + Ah.Eg2, s=1.5, c="#E8B931", alpha=.5, lw=0, lab
 for t in ("I", "II", "III"):
     d = Al[Al.type_hyb == t]; ax.scatter(d.dE.abs(), d.Eg1 + d.Eg2, s=3, c=TTY[t], lw=0, label=f"type {t}")
 ax.set(xlabel=r"$|\Delta E_m|$ (eV)", ylabel=r"$E_{g,1}+E_{g,2}$ (eV)", xlim=(0, 2), ylim=(0, 5)); ax.set_yticks(range(0, 6))
-ax.legend(loc="lower left", bbox_to_anchor=(-.02, 1.0), fontsize=7.5, markerscale=3, handletextpad=0, ncol=4, columnspacing=.6, borderaxespad=0, handlelength=1.2, frameon=False)
+ax.legend(loc="lower left", bbox_to_anchor=(-.02, 1.0), fontsize=7.5, markerscale=3, handletextpad=0, ncol=2, columnspacing=.6, borderaxespad=0, handlelength=1.2, frameon=False)
 # confident subset: predicted localized and type margin > 0.1 eV (ML-corrected dipole)
 v1, c1 = -A.Eg1 / 2, A.Eg1 / 2; sh = A.dE - A.eVh_hyb; v2, c2 = sh - A.Eg2 / 2, sh + A.Eg2 / 2
 A["margin"] = np.minimum.reduce([np.abs(v1 - v2), np.abs(c1 - c2), np.abs(np.minimum(c1, c2) - np.maximum(v1, v2))])
@@ -158,11 +158,11 @@ for k, (G, col, nm) in enumerate([(T, "type_dft", "DFT"), (Ac, "type_hyb", "pred
     x = np.arange(3) + (k - .5) * (w + .04); bot = np.zeros(3)
     for t in ("I", "II", "III"): ax.bar(x, fr[t], w, bottom=bot, color=TTY[t], edgecolor="k", lw=.5, hatch=None if k == 0 else "////", alpha=1 if k == 0 else .85); bot += fr[t].values
     if k == 1: ax.text(x[2], 1.015, f"n={n.iloc[2]}", ha="center", fontsize=6.5, va="bottom")
-ax.set_xticks(range(3)); ax.set_xticklabels(["XX", "XQ", "QQ"]); nomx(ax); ax.set(ylim=(0, 1.3), ylabel="type fraction"); ax.set_yticks(np.arange(0, 1.01, .2))
+ax.set_xticks(range(3)); ax.set_xticklabels(["XX", "XQ", "QQ"]); nomx(ax); ax.set(ylim=(0, 1.08), ylabel="type fraction"); ax.set_yticks(np.arange(0, 1.01, .2))
 from matplotlib.patches import Patch
 _h = [Patch(fc=TTY["I"], ec="none", label="type I"), Patch(fc="w", ec="k", lw=.5, label="DFT (599)"), Patch(fc=TTY["II"], ec="none", label="type II"),
       Patch(fc="w", ec="k", lw=.5, hatch="////", label=f"confident ({len(Ac):,})".replace(",", " ")), Patch(fc=TTY["III"], ec="none", label="type III")]
-ax.legend(handles=_h, loc="upper center", ncol=3, fontsize=7, bbox_to_anchor=(.5, 1.0), handlelength=1.3, handleheight=.9, columnspacing=1.0, borderaxespad=.2, frameon=False)
+ax.legend(handles=_h, loc="lower center", ncol=3, fontsize=7, bbox_to_anchor=(.5, 1.0), handlelength=1.3, handleheight=.9, columnspacing=1.0, borderaxespad=.2, frameon=False)
 ax = axs[8]; A["pair"] = ["|".join(sorted([a, b])) for a, b in zip(A.L1, A.L2)]; nt = A.groupby("pair").type_hyb.nunique()
 Ac = A[A.conf]; g = Ac.groupby("pair"); ntc = g.type_hyb.nunique()[g.size() >= 2]
 vals = [(nt == k).sum() for k in (1, 2, 3)]; valc = [(ntc == k).sum() for k in (1, 2, 3)]; print("pairs conf>=2", len(ntc), valc)

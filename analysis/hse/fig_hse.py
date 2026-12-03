@@ -29,4 +29,4 @@ for i, v in [(1, 95.8), (2, 95.1)]: d.text(i + .17, v + 2, f"{v:.0f}", ha="cente
 d.set_xticks(x); d.set_xticklabels(lab); d.tick_params(axis="x", which="minor", bottom=False, top=False); d.set_ylim(0, 128); d.set_ylabel("Fraction (%)")
 d.legend(loc="upper left", fontsize=7, handletextpad=.3)
 for i, a in enumerate(ax): a.text(-.22, 1.03, "abcd"[i], transform=a.transAxes, fontweight="bold", fontsize=11)
-plt.tight_layout(w_pad=1.5, h_pad=1.5); plt.savefig("/tmp/claude-0/-home-claude/1cc01a84-5ce5-5f61-b3d7-0b32c6854667/scratchpad/hseres/figS_hse.pdf"); plt.savefig("/tmp/claude-0/-home-claude/1cc01a84-5ce5-5f61-b3d7-0b32c6854667/scratchpad/hseres/figS_hse.png", dpi=170)
+plt.tight_layout(w_pad=1.5, h_pad=1.5); plt.savefig("figS_hse.pdf")

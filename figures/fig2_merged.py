@@ -16,8 +16,8 @@ def _sph(ax, x, y, r, col):
     for k in range(1, 9):
         f = k / 9; cc = c * (.72 + .28 * f) + (1 - c) * .55 * f ** 2.2
         ax.add_patch(_C((x - .32 * r * f, y + .32 * r * f), r * (1 - .82 * f), fc=np.clip(cc, 0, 1), ec="none", zorder=3))
-fig = plt.figure(figsize=(7.2, 6.4))
-gs = fig.add_gridspec(2, 4, height_ratios=[1.35, 2.5], hspace=.08, wspace=.12, left=.08, right=.99, top=.97, bottom=.29)
+fig = plt.figure(figsize=(7.2, 7.0))
+gs = fig.add_gridspec(2, 4, height_ratios=[1.35, 2.5], hspace=.08, wspace=.12, left=.08, right=.99, top=.97, bottom=.33)
 for i, (lb, r) in enumerate(P.iterrows()):
     # --- sơ đồ hai lớp: lớp 1 (SeAlSnAs) ở dưới, lớp 2 (TeInSiAs) ở trên; mặt tiếp xúc ở giữa
     a = fig.add_subplot(gs[0, i]); a.axis("off"); a.set_xlim(0, 1); a.set_ylim(-.05, 2.55); a.set_aspect("equal", adjustable="datalim")
@@ -61,7 +61,7 @@ from matplotlib.patches import Patch
 from matplotlib.lines import Line2D as _L2
 fig.legend([_L2([], [], marker="o", ls="none", ms=7, mfc=ROW[e], mec="none") for e in "XAMQ"] + [(Patch(fc=tint(L1C, .62), ec=L1C, lw=.8), Patch(fc=tint(L2C, .62), ec=L2C, lw=.8)), (Patch(fc=L1C, ec=L1C), Patch(fc=L2C, ec=L2C))],
            ["X (S, Se, Te)", "A (Al, Ga, In)", "M (Si–Pb)", "Q (P, As, Sb)", "CB (light)", "VB (solid)"],
-           loc="lower left", ncol=3, frameon=False, handler_map={tuple: __import__("matplotlib.legend_handler", fromlist=["x"]).HandlerTuple(ndivide=None, pad=0)}, fontsize=10, bbox_to_anchor=(.0, .06), handlelength=2.0, handleheight=1.2, columnspacing=.9, labelspacing=.55)
+           loc="lower left", ncol=2, frameon=False, handler_map={tuple: __import__("matplotlib.legend_handler", fromlist=["x"]).HandlerTuple(ndivide=None, pad=0)}, fontsize=10, bbox_to_anchor=(.0, .03), handlelength=2.0, handleheight=1.2, columnspacing=.9, labelspacing=.55)
 
 
 # ===== bottom row: data set, VBO change between faces, layer-gap renormalization
@@ -102,7 +102,7 @@ def nomx(ax): ax.tick_params(axis="x", which="minor", bottom=False, top=False)
 FS = 9
 gb = fig.add_gridspec(1, 3, left=.08, right=.99, top=.255, bottom=.05, wspace=.45, width_ratios=[1, 1.4, 1])
 figS = plt.figure(figsize=(7.2, 2.7)); gSb = figS.add_gridspec(1, 2, wspace=.32)
-AX = [figS.add_subplot(gSb[0, 0]), fig.add_axes([.53, .07, .45, .16]), figS.add_subplot(gSb[0, 1])]
+AX = [figS.add_subplot(gSb[0, 0]), fig.add_axes([.58, .07, .40, .20]), figS.add_subplot(gSb[0, 1])]
 for a_ in AX: a_.tick_params(labelsize=FS, direction="in", top=True, right=True); a_.minorticks_on()
 # (c) bộ dữ liệu
 ax = AX[0]; cnt = T.groupby(["contact", "type_dft"]).size().unstack(fill_value=0).loc[["XX", "QX", "QQ"]]; bot = np.zeros(3)
@@ -124,7 +124,7 @@ sw = m_.groupby("pair").type_dft.nunique() > 1
 ax = AX[1]; ax.hist([xs_, xd_], bins=np.linspace(0, 2, 21), stacked=True, color=["#C8C8C8", "#1A1A1A"], edgecolor="white", lw=.7, label=["same type", "type changes"]); ax.axvline(np.median(x), c="k", ls="--", lw=.8)
 ax.legend(loc="center right", frameon=False, handlelength=1.0, handleheight=.9, borderaxespad=.3)
 ax.set_xlabel(r"|$\Delta$VBO| between faces (eV)", fontsize=10, fontweight="bold"); ax.set_ylabel("face pairs", fontsize=10, fontweight="bold")
-ax.text(.97, .95, f"{sw.sum()}/{len(sw)} pairs switch type", transform=ax.transAxes, ha="right", va="top", fontsize=8); ax.text(np.median(x) + .03, ax.get_ylim()[1] * .93, f"median {np.median(x):.2f} eV", ha="left", va="top", fontsize=8)
+ax.set_title(f"{sw.sum()}/{len(sw)} pairs switch type", loc="right", pad=3); ax.set_ylim(0, ax.get_ylim()[1] * 1.12); ax.text(np.median(x) + .03, ax.get_ylim()[1] * .97, f"median {np.median(x):.2f} eV", ha="left", va="top", fontsize=8)
 # (f) co khe theo lớp
 ax = AX[2]; T["dg1"] = T.CBM1 - T.VBM1 - T.Eg1; T["dg2"] = T.CBM2 - T.VBM2 - T.Eg2
 R = pd.DataFrame([(r.contact, r.f1, r.dg1) for r in T.itertuples()] + [(r.contact, r.f2, r.dg2) for r in T.itertuples()], columns=["contact", "face", "dg"])

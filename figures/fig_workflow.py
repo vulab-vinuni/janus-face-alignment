@@ -194,7 +194,7 @@ W.text(xs0 + 3 * (bw + gap) + bw / 2, SY0 + bh + 3.2, "+ 59 blind, 102 transfer 
 # ---------- (b) chips -> hub (elbow), hub -> outputs (elbow)
 chips = [r"midgap offset $\Delta E_m$", r"gaps $E_{g,1}$, $E_{g,2}$", r"masses $m_v$, $m_c$", r"vacuum steps $s_1$, $s_2$", r"contact $\chi_{1,2}$, $n_Q$, $a$"]
 ys = [27.5 - k * 5.0 for k in range(5)]; HX, HY, HR = 35, 17.5, 7.4
-W.text(12.5, 31.2, "5 groups of monolayer descriptors", ha="center", fontsize=8.5, fontweight="bold", color=INK)
+W.text(14.5, 31.2, "5 groups of monolayer descriptors", ha="center", fontsize=8.5, fontweight="bold", color=INK)
 for y, ch in zip(ys, chips):
     W.add_patch(FancyBboxPatch((4, y - 1.6), 16.5, 3.2, boxstyle="round,pad=0,rounding_size=1.2", fc="white", ec="#3A86C8", lw=.8, zorder=3))
     W.text(12.25, y, ch, ha="center", va="center", fontsize=8.2, color=INK, zorder=4)
@@ -206,7 +206,7 @@ for k in range(8): W.add_patch(Wedge((HX, HY), HR, k * 45, (k + 1) * 45, width=.
 W.add_patch(Circle((HX, HY), HR - .9, fc="white", ec="none", zorder=3))
 W.text(HX, HY + 3.0, "models", ha="center", va="center", fontweight="bold", color=INK, zorder=4)
 W.text(HX - 4.6, HY - .7, "1  S(contact)\n2  ML correction\n3  classifier", ha="left", va="center", linespacing=1.15, color=INK, zorder=4)
-outs = [("Interface dipole  (1 + 2)", 27.5, "r² = 0.94 (CV)"), ("Hybridization regime  (3)", 17.5, "AUC = 0.87 (CV)"), ("Alignment type  (1–3 + gaps)", 7.5, "1 105 confident of 6 212 gapped")]
+outs = [("Interface dipole  (1 + 2)", 27.5, "r² = 0.94 (CV)"), ("Hybridization regime  (3)", 17.5, "AUC = 0.87 (CV)"), ("Alignment type  (1–3 + gaps)", 7.5, "1 105 confident (of 6 212)")]
 W.plot([HX + HR, 46.0], [HY, HY], c="#7A8494", lw=.9, zorder=2); W.plot([46.0, 46.0], [outs[0][1], outs[2][1]], c="#7A8494", lw=.9, zorder=2)
 T = pd.read_csv("train_oof.csv"); D = pd.read_csv("../ana2/all/pred_final.csv"); A = pd.read_csv("pred7796_hyb.csv"); A = A[A.conf]
 for k, (name, y, stat) in enumerate(outs):
@@ -227,16 +227,16 @@ for k, (name, y, stat) in enumerate(outs):
     elbow([(78.6, y), (79.8, y)], head=False)
 W.plot([79.8, 79.8], [outs[0][1], outs[2][1]], c="#7A8494", lw=.9, zorder=2); elbow([(79.8, HY), (80.4, HY)])
 # ---------- validation card (table)
-x0, y0, w, h = 80.4, 3.0, 18.4, 28.4
+x0, y0, w, h = 80.4, 3.0, 19.2, 28.4
 W.add_patch(FancyBboxPatch((x0, y0), w, h, boxstyle="round,pad=0,rounding_size=1.0", fc="white", ec="#8E44AD", lw=.9, zorder=3))
 W.add_patch(FancyBboxPatch((x0, y0 + h - 3.4), w, 3.4, boxstyle="round,pad=0,rounding_size=1.0", fc="#8E44AD", ec="#8E44AD", lw=.9, zorder=4))
 W.add_patch(Rectangle((x0, y0 + h - 3.4), w, 1.2, fc="#8E44AD", ec="none", zorder=4))
-W.text(x0 + w / 2, y0 + h - 1.7, "FROZEN-MODEL TESTS", ha="center", va="center", color="white", fontsize=8.2, fontweight="bold", zorder=5)
+W.text(x0 + w / 2, y0 + h - 1.7, "FROZEN MODELS", ha="center", va="center", color="white", fontsize=8.2, fontweight="bold", zorder=5)
 W.text(x0 + 1.0, y0 + h - 5.4, "test", fontsize=7.5, color=MUTE, zorder=5); W.text(x0 + w - 1.0, y0 + h - 5.4, "value", fontsize=7.5, color=MUTE, ha="right", zorder=5)
-rows = [("CV (pair), r²", "0.94"), ("pair hold-out, r²", "0.93"), ("monolayer out, r²", "0.91"), ("shuffled, r²", "−0.20"), ("blind (59), r²", "0.88"), ("blind (59), type acc.*", "0.71"), ("transfer (102), Pn rule", "✓")]
+rows = [("CV (pair), r²", "0.94"), ("pair hold-out, r²", "0.93"), ("monolayer out, r²", "0.91"), ("shuffled, r²", "−0.20"), ("blind (59), r²", "0.88"), ("blind, type acc.*", "0.71"), ("transfer, Pn rule", "✓")]
 for k, (a, b) in enumerate(rows):
     yy = y0 + h - 8.0 - k * 2.7
     if k % 2 == 0: W.add_patch(Rectangle((x0 + .3, yy - 1.3), w - .6, 2.6, fc="#F4EEF9", ec="none", zorder=4))
     W.text(x0 + .8, yy, a, fontsize=6.9, va="center", color=INK, zorder=5); W.text(x0 + w - .8, yy, b, fontsize=6.9, va="center", ha="right", color="#8E44AD" if k != 3 else MUTE, fontweight="bold", zorder=5)
-W.text(x0 + .8, y0 + 1.2, "*localized regime (CV 0.90)", fontsize=6.0, color=MUTE, va="center", zorder=5)
+W.text(x0 + .8, y0 + 1.2, "*localized (CV 0.90)", fontsize=6.0, color=MUTE, va="center", zorder=5)
 _boldticks(fig); fig.savefig("fig0_workflow14.pdf"); fig.savefig("fig/fig0_workflow14.png", dpi=220)
