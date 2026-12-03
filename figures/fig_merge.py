@@ -98,7 +98,7 @@ ax.set(ylabel=r"$E_g^{layer}-E_g^{mono}$ (eV)")
 for k, a in enumerate(axs): lab(a, "abcdef"[k], -.08 if k == 0 else -.3)
 _boldticks(fig); fig.savefig("fig3m.pdf", bbox_inches="tight"); fig.savefig("fig/fig3m.png", bbox_inches="tight")
 # ================= Figure 4: hybridization, ML and validation (2 x 3) =================
-figM = plt.figure(figsize=(7.3, 6.9)); gM = figM.add_gridspec(2, 2, wspace=.32, hspace=.55)
+figM = plt.figure(figsize=(7.3, 6.6)); gM = figM.add_gridspec(2, 2, wspace=.32, hspace=.42)
 figS = plt.figure(figsize=(7.3, 5.0)); gS = figS.add_gridspec(2, 6, wspace=1.45, hspace=.6)
 axs = [figM.add_subplot(gM[0, 0]), figS.add_subplot(gS[0, 0:2]), figM.add_subplot(gM[0, 1]), figS.add_subplot(gS[0, 2:4]), figS.add_subplot(gS[0, 4:6]),
        figS.add_subplot(gS[1, 1:3]), figM.add_subplot(gM[1, 0]), figM.add_subplot(gM[1, 1]), figS.add_subplot(gS[1, 3:5])]
@@ -148,7 +148,7 @@ ax.scatter(Ah.dE.abs(), Ah.Eg1 + Ah.Eg2, s=1.5, c="#C99A06", alpha=.6, lw=0, lab
 for t in ("I", "II", "III"):
     d = Al[Al.type_hyb == t]; ax.scatter(d.dE.abs(), d.Eg1 + d.Eg2, s=3, c=TTY[t], lw=0, label=f"type {t}")
 ax.set(xlabel=r"$|\Delta E_m|$ (eV)", ylabel=r"$E_{g,1}+E_{g,2}$ (eV)", xlim=(0, 2), ylim=(0, 5)); ax.set_yticks(range(0, 6))
-ax.legend(loc="lower left", bbox_to_anchor=(-.02, 1.0), fontsize=7.5, markerscale=3, handletextpad=0, ncol=2, columnspacing=.6, borderaxespad=0, handlelength=1.2, frameon=False)
+
 # confident subset: predicted localized and type margin > 0.1 eV (ML-corrected dipole)
 v1, c1 = -A.Eg1 / 2, A.Eg1 / 2; sh = A.dE - A.eVh_hyb; v2, c2 = sh - A.Eg2 / 2, sh + A.Eg2 / 2
 A["margin"] = np.minimum.reduce([np.abs(v1 - v2), np.abs(c1 - c2), np.abs(np.minimum(c1, c2) - np.maximum(v1, v2))])
@@ -161,9 +161,10 @@ for k, (G, col, nm) in enumerate([(T, "type_dft", "DFT"), (Ac, "type_hyb", "pred
     if k == 1: ax.text(x[2], 1.005, f"n={n.iloc[2]}", ha="center", fontsize=6.5, va="bottom")
 ax.set_xticks(range(3)); ax.set_xticklabels(["XX", "XQ", "QQ"]); nomx(ax); ax.set(ylim=(0, 1.08), ylabel="type fraction"); ax.set_yticks(np.arange(0, 1.01, .2))
 from matplotlib.patches import Patch
-_h = [Patch(fc=TTY["I"], ec="none", label="type I"), Patch(fc="w", ec="k", lw=.5, label="DFT (599)"), Patch(fc=TTY["II"], ec="none", label="type II"),
-      Patch(fc="w", ec="k", lw=.5, hatch="////", label=f"confident ({len(Ac):,})".replace(",", " ")), Patch(fc=TTY["III"], ec="none", label="type III")]
-ax.legend(handles=_h, loc="lower center", ncol=3, fontsize=7, bbox_to_anchor=(.5, 1.0), handlelength=1.3, handleheight=.9, columnspacing=1.0, borderaxespad=.2, frameon=False)
+from matplotlib.lines import Line2D
+_h = [Line2D([], [], marker="o", ls="", mfc="#C99A06", mec="none", ms=5, label="hybridized"), Patch(fc=TTY["I"], ec="none", label="type I"), Patch(fc=TTY["II"], ec="none", label="type II"), Patch(fc=TTY["III"], ec="none", label="type III"),
+      Patch(fc="w", ec="k", lw=.5, label="DFT (599)"), Patch(fc="w", ec="k", lw=.5, hatch="////", label=f"confident ({len(Ac):,})".replace(",", " "))]
+figM.legend(handles=_h, loc="upper center", ncol=6, fontsize=7, bbox_to_anchor=(.5, .035), handlelength=1.2, handleheight=.9, handletextpad=.4, columnspacing=1.0, frameon=False)
 ax = axs[8]; A["pair"] = ["|".join(sorted([a, b])) for a, b in zip(A.L1, A.L2)]; nt = A.groupby("pair").type_hyb.nunique()
 Ac = A[A.conf]; g = Ac.groupby("pair"); ntc = g.type_hyb.nunique()[g.size() >= 2]
 vals = [(nt == k).sum() for k in (1, 2, 3)]; valc = [(ntc == k).sum() for k in (1, 2, 3)]; print("pairs conf>=2", len(ntc), valc)
