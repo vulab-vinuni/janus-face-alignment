@@ -6,6 +6,8 @@ _done = {'p': False}
 
 FONT = 'Liberation Sans'          # metric-compatible with Arial
 PANEL = re.compile(r'^\(?[a-l]\)?$')
+PT = float(os.environ.get('NATURE_PT', '7'))        # text size at 183 mm width (Nature: 7 pt)
+PT_PANEL = float(os.environ.get('NATURE_PANEL_PT', str(PT + 1)))
 
 def _patch():
     import matplotlib, matplotlib.colors
@@ -50,14 +52,14 @@ def _patch():
             try: t.set_math_fontfamily('custom')
             except Exception: pass
             if PANEL.match(s) and (t._nbold or s.startswith('(')) and r is None and sum(matplotlib.colors.to_rgb(t.get_color())) < 0.6:
-                t.set_text(s.strip('()')); t.set_fontsize(8 * k); t.set_fontweight('bold'); continue
+                t.set_text(s.strip('()')); t.set_fontsize(PT_PANEL * k); t.set_fontweight('bold'); continue
             t.set_fontweight('normal')
-            if r == 'label': size = 7
-            elif r == 'tick': size = 7
-            elif r == 'legend': size = 7
+            if r == 'label': size = PT
+            elif r == 'tick': size = PT
+            elif r == 'legend': size = PT
             else:
                 q = t._norig / ref
-                size = 7
+                size = PT
             t.set_fontsize(size * k)
         from matplotlib.lines import Line2D
         from matplotlib.patches import Patch
@@ -98,7 +100,7 @@ def _patch():
             elif all(vis) and not is_cbar:
                 ax.tick_params(which='both', direction='out', top=False, right=False)
                 ax.minorticks_off()
-            ax.tick_params(which='major', labelsize=7 * k, width=0.5 * k, length=2.5 * k, pad=2 * k, labelfontfamily=FONT)
+            ax.tick_params(which='major', labelsize=PT * k, width=0.5 * k, length=2.5 * k, pad=2 * k, labelfontfamily=FONT)
             for sp in ax.spines.values(): sp.set_linewidth(0.5 * k)
 
     def savefig(self, *a, **kw):
