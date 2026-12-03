@@ -190,7 +190,7 @@ def tag(x, y, txt):
 tag(xs0, SY0 + bh + .7, "fine-tuned MACE: phonons of\nall 108 (check, no filtering)")
 tag(xs0 + 2 * (bw + gap), SY0 + bh + .7, "MACE-MP-0 rigid scan:\nstacking pre-selection")
 W.add_patch(FancyBboxPatch((xs0 + 3 * (bw + gap), SY0 + bh + .7), bw, 5.0, boxstyle="round,pad=0,rounding_size=0.8", fc="#EAF0FA", ec="#2F5DA8", lw=.7, ls=(0, (3, 2)), zorder=3))
-W.text(xs0 + 3 * (bw + gap) + bw / 2, SY0 + bh + 3.2, "+ 59 blind, 102 transfer\n(same DFT, never fitted)", linespacing=1.1, ha="center", va="center", fontsize=6.4, color="#2F5DA8", zorder=4)
+W.text(xs0 + 3 * (bw + gap) + bw / 2, SY0 + bh + 3.2, "+ 99 blind, 102 transfer,\n48 HSE06; never fitted", linespacing=1.1, ha="center", va="center", fontsize=6.4, color="#2F5DA8", zorder=4)
 # ---------- (b) chips -> hub (elbow), hub -> outputs (elbow)
 chips = [r"midgap offset $\Delta E_m$", r"gaps $E_{g,1}$, $E_{g,2}$", r"masses $m_v$, $m_c$", r"vacuum steps $s_1$, $s_2$", r"contact $\chi_{1,2}$, $n_Q$, $a$"]
 ys = [27.5 - k * 5.0 for k in range(5)]; HX, HY, HR = 35.3, 17.5, 8.4
@@ -233,10 +233,10 @@ W.add_patch(FancyBboxPatch((x0, y0 + h - 3.4), w, 3.4, boxstyle="round,pad=0,rou
 W.add_patch(Rectangle((x0, y0 + h - 3.4), w, 1.2, fc="#8E44AD", ec="none", zorder=4))
 W.text(x0 + w / 2, y0 + h - 1.7, "FROZEN MODELS", ha="center", va="center", color="white", fontsize=8.2, fontweight="bold", zorder=5)
 W.text(x0 + 1.0, y0 + h - 5.4, "test", fontsize=7.5, color=MUTE, zorder=5); W.text(x0 + w - 1.0, y0 + h - 5.4, "value", fontsize=7.5, color=MUTE, ha="right", zorder=5)
-rows = [("CV (pair), r²", "0.94"), ("pair hold-out, r²", "0.93"), ("monolayer out, r²", "0.91"), ("shuffled, r²", "−0.20"), ("blind (59), r²", "0.88"), ("blind, type acc.*", "0.71"), ("transfer, Pn rule", "✓")]
+rows = [("CV (pair), r²", "0.94"), ("pair hold-out, r²", "0.93"), ("monolayer out, r²", "0.91"), ("shuffled, r²", "−0.20"), ("blind (59), r²", "0.88"), ("blind, type acc.*", "0.71"), ("blind 2, confident", "0.93"), ("transfer, Pn rule", "✓")]
 for k, (a, b) in enumerate(rows):
-    yy = y0 + h - 8.0 - k * 2.7
-    if k % 2 == 0: W.add_patch(Rectangle((x0 + .3, yy - 1.3), w - .6, 2.6, fc="#F4EEF9", ec="none", zorder=4))
+    yy = y0 + h - 7.8 - k * 2.42
+    if k % 2 == 0: W.add_patch(Rectangle((x0 + .3, yy - 1.18), w - .6, 2.36, fc="#F4EEF9", ec="none", zorder=4))
     W.text(x0 + .8, yy, a, fontsize=6.9, va="center", color=INK, zorder=5); W.text(x0 + w - .8, yy, b, fontsize=6.9, va="center", ha="right", color="#8E44AD" if k != 3 else MUTE, fontweight="bold", zorder=5)
 W.text(x0 + .8, y0 + 1.2, "*localized (CV 0.90)", fontsize=6.0, color=MUTE, va="center", zorder=5)
 _boldticks(fig); fig.savefig("fig0_workflow14.pdf"); fig.savefig("fig/fig0_workflow14.png", dpi=220)

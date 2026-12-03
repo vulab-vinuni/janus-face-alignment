@@ -34,10 +34,10 @@ ax[0].set_ylim(0.75, 1.92); ax[0].set_xlim(-0.5, 2.5); ax[0].legend(frameon=Fals
 # b: S model vs DFT
 pts = []
 for c, lab in (("XX", "XX"), ("QX", "XQ"), ("QQ", "QQ")):
-    g = D[D.contact == c]; S, lo, hi = Sci(g); Sm = 1 - (g.dE @ (g.dE * (a + b * g.ov))) / (g.dE @ g.dE); pts.append((lab, S, lo, hi, Sm, "108", g.ov.mean()))
+    g = D[D.contact == c]; S, lo, hi = Sci(g); Sm = 1 - (g.dE @ (g.dE * (a + b * g.ov))) / (g.dE @ g.dE); pts.append((lab, S, lo, hi, Sm, "108", (g.dE ** 2 @ g.ov) / (g.dE @ g.dE)))
 for c in F.index:
     g = G[G.cls == c]; Sm = 1 - (g.dE_dft @ (g.dE_dft * (a + b * g.ov))) / (g.dE_dft @ g.dE_dft)
-    pts.append((c.replace("/", " "), F.loc[c, "S"], F.loc[c, "lo"], F.loc[c, "hi"], Sm, "transfer", g.ov.mean()))
+    pts.append((c.replace("/", " "), F.loc[c, "S"], F.loc[c, "lo"], F.loc[c, "hi"], Sm, "transfer", (g.dE_dft ** 2 @ g.ov) / (g.dE_dft @ g.dE_dft)))
 P = pd.DataFrame(pts, columns=["lab", "S", "lo", "hi", "Sm", "set", "ov"]); P.to_csv("overlap_model_points.csv", index=False)
 order = [("XX", "X–A–M–Q"), ("XQ", "X–A–M–Q"), ("QQ", "X–A–M–Q"), ("BiTeI Ch-Ch", "BiTeI"), ("BiTeI Ch-Ha", "BiTeI"), ("BiTeI Ha-Ha", "BiTeI"),
          ("L4 Ch-Ch", "L4"), ("L4 Ch-Pn", "L4"), ("L4 Pn-Pn", "L4"), ("MXY Ch-Ch", "MXY")]
@@ -55,7 +55,7 @@ for k, (lab, fam) in enumerate(order):
     ax[1].plot(r.S, yy, "o", ms=6, c=col, zorder=3)
     ax[1].plot(r.Sm, yy, "D", ms=5.5, mfc="white", mec="#C0392B", mew=1.0, zorder=4)
     ax[1].text(1.03, yy, f"{r.ov:+.2f}", va="center", ha="left", fontsize=9, transform=ax[1].get_yaxis_transform())
-ax[1].text(1.03, -1.05, "ov (Å)", va="center", ha="left", fontsize=9, transform=ax[1].get_yaxis_transform())
+ax[1].text(1.03, -1.05, r"$\overline{\mathrm{ov}}$ (Å)", va="center", ha="left", fontsize=9, transform=ax[1].get_yaxis_transform())
 labs = [l.split(" ", 1)[1] if " " in l else l for l, f in order]
 ax[1].set_yticks(ypos); ax[1].set_yticklabels(labs); ax[1].invert_yaxis(); ax[1].set_xlim(*XL); ax[1].set_xticks([0.4, 0.6, 0.8, 1.0]); ax[1].set_ylim(ypos[-1] + 0.6, -0.6)
 ax[1].tick_params(axis="y", length=0)
