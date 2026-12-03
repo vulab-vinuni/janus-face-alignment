@@ -1,0 +1,14 @@
+# element  POTCAR label in potpaw_PBE.54 -- REPLACE with the labels used for hse108_vasp on Taiwania so that the levels match
+Al Al
+Ga Ga_d
+In In_d
+Si Si
+Ge Ge_d
+Sn Sn_d
+Pb Pb_d
+P  P
+As As
+Sb Sb
+S  S
+Se Se
+Te Te
