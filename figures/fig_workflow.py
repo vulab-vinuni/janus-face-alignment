@@ -224,10 +224,10 @@ for k, (name, y, stat) in enumerate(outs):
         ax.set_xlim(0, 2.5)
     ax.set_xticklabels([]); ax.set_yticklabels([])
     W.text(59.3, y + 1.4, name, fontsize=8.0, fontweight="bold", color=INK, va="center"); W.text(59.3, y - 1.4, stat, fontsize=7.5, color=MUTE, va="center")
-    elbow([(78.6, y), (79.8, y)], head=False)
-W.plot([79.8, 79.8], [outs[0][1], outs[2][1]], c="#7A8494", lw=.9, zorder=2); elbow([(79.8, HY), (80.4, HY)])
+    elbow([(77.6, y), (78.0, y)], head=False)
+W.plot([78.0, 78.0], [outs[0][1], outs[2][1]], c="#7A8494", lw=.9, zorder=2); elbow([(78.0, HY), (78.7, HY)])
 # ---------- validation card (table)
-x0, y0, w, h = 80.4, 3.0, 19.2, 28.4
+x0, y0, w, h = 78.7, 3.0, 19.2, 28.4
 W.add_patch(FancyBboxPatch((x0, y0), w, h, boxstyle="round,pad=0,rounding_size=1.0", fc="white", ec="#8E44AD", lw=.9, zorder=3))
 W.add_patch(FancyBboxPatch((x0, y0 + h - 3.4), w, 3.4, boxstyle="round,pad=0,rounding_size=1.0", fc="#8E44AD", ec="#8E44AD", lw=.9, zorder=4))
 W.add_patch(Rectangle((x0, y0 + h - 3.4), w, 1.2, fc="#8E44AD", ec="none", zorder=4))
