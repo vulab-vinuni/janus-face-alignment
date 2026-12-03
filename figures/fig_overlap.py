@@ -46,8 +46,9 @@ for lab, fam in order:
     if prev is not None and fam != prev: y += 0.7
     ypos.append(y); prev = fam; y += 1
 ypos = np.array(ypos); XL = (0.40, 1.02)
+FC = {"X–A–M–Q": ("#1F4E9C", "#E6EDF8"), "BiTeI": ("#7B3FA0", "#F1E9F7"), "L4": ("#B8650F", "#FBEFE1"), "MXY": ("#2A8C6E", "#E4F3EC")}
 for k, (lab, fam) in enumerate(order):
-    r = P.loc[lab]; yy = ypos[k]; col = "#1F4E9C" if r.set == "108" else "#12938F"
+    r = P.loc[lab]; yy = ypos[k]; col = FC[fam][0]
     lo, hi = max(r.lo, XL[0]), min(r.hi, XL[1])
     ax[1].plot([lo, hi], [yy, yy], c=col, lw=1.0, solid_capstyle="butt")
     if r.hi > XL[1]: ax[1].plot(XL[1], yy, marker=">", ms=3, c=col)
@@ -56,13 +57,13 @@ for k, (lab, fam) in enumerate(order):
     ax[1].text(1.03, yy, f"{r.ov:+.2f}", va="center", ha="left", fontsize=9, transform=ax[1].get_yaxis_transform())
 ax[1].text(1.03, -1.05, "ov (Å)", va="center", ha="left", fontsize=9, transform=ax[1].get_yaxis_transform())
 labs = [l.split(" ", 1)[1] if " " in l else l for l, f in order]
-ax[1].set_yticks(ypos); ax[1].set_yticklabels(labs); ax[1].invert_yaxis(); ax[1].set_xlim(*XL); ax[1].set_xticks([0.4, 0.6, 0.8, 1.0]); ax[1].set_ylim(ypos[-1] + 0.7, -0.7)
+ax[1].set_yticks(ypos); ax[1].set_yticklabels(labs); ax[1].invert_yaxis(); ax[1].set_xlim(*XL); ax[1].set_xticks([0.4, 0.6, 0.8, 1.0]); ax[1].set_ylim(ypos[-1] + 0.6, -0.6)
 ax[1].tick_params(axis="y", length=0)
 for fam in ("X–A–M–Q", "BiTeI", "L4", "MXY"):
     ys = ypos[[f == fam for l, f in order]]
     ax[1].text(-0.36, ys.mean(), fam, transform=ax[1].get_yaxis_transform(), rotation=90, va="center", ha="center", fontsize=9,
-               color="#1F4E9C" if fam == "X–A–M–Q" else "#12938F")
-    if fam != "X–A–M–Q": ax[1].axhline(ys.min() - 0.85, c="0.85", lw=0.5)
+               color=FC[fam][0])
+    ax[1].axhspan(ys.min() - 0.45, ys.max() + 0.45, color=FC[fam][1], lw=0, zorder=0)
 ax[1].set_xlabel(r"screening factor $S$")
 ax[1].plot([], [], "o", c="0.3", ms=6, label="DFT (95% CI)"); ax[1].plot([], [], "D", mfc="white", mec="#C0392B", ms=5.5, label=r"model $S=0.66-0.21\,$ov")
 ax[1].legend(frameon=False, fontsize=9, loc="upper center", bbox_to_anchor=(0.4, -0.13), ncol=2, handletextpad=0.3, columnspacing=1.0)

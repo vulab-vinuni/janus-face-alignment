@@ -116,7 +116,7 @@ _ar(2.85, dV, cbm, cQ); a2.text(2.97, -1.3, r"$\mathrm{EA_Q}$", ha="left", va="c
 _ar(3.9, dV, vbm, cQ); a2.text(4.02, -2.9, r"$\mathrm{IP_Q}$", ha="left", va="center", fontsize=7.5, color=cQ)
 a2.plot([L1, 4.75], [0, 0], c=cX, ls=":", lw=.6); _ar(4.7, 0, dV, "k")
 a2.text(4.8, dV / 2, r"$\mathrm{\Delta E_{vac}}$", ha="left", va="center", fontsize=7.5)
-a2.set_xlim(-.5, 5.55); a2.set_ylim(-6.5, 1.9)
+a2.set_xlim(-.5, 6.5); a2.set_ylim(-6.5, 1.9)
 
 # ---------- (a3) four contacts
 ROW = [("X", EL["Se"]), ("A", EL["Al"]), ("M", EL["Sn"]), ("Q", EL["As"])]
@@ -154,7 +154,7 @@ W.text(86.65, 58.3, "599 of 832 with known type", ha="center", va="top", fontsiz
 for x_, t_, n_ in ((80.6, "I", 161), (86.65, "II", 369), (92.7, "III", 69)): W.text(x_, 55.9, f"{t_}: {n_}", ha="center", va="center", fontsize=7.2, color=TY[t_], fontweight="bold")
 adb = fig.add_axes([64.2 / 100, 56.4 / 83.333, 10.8 / 100, 14.6 / 83.333]); adb.axis("off")
 # ---------- (a5) DFT potential: Origin frame
-a4 = fig.add_axes([0.566, 0.712, 0.160, 0.198]); z = np.linspace(0, 45, 600)
+a4 = fig.add_axes([0.592, 0.712, 0.138, 0.198]); z = np.linspace(0, 45, 600)
 V = 4.4 + .6 * np.tanh((z - 22.5) / .6) - 7 * (np.exp(-((z - 17) / 1.4) ** 2) + np.exp(-((z - 28) / 1.4) ** 2)) - 3.5 * (np.exp(-((z - 19.5) / .9) ** 2) + np.exp(-((z - 25.5) / .9) ** 2))
 V = V - 4.4 + .0
 a4.plot(z, V, c="#2E9E62", lw=1.0); a4.set_xlim(0, 45); a4.set_ylim(-8.5, 3.2); a4.minorticks_on()
@@ -167,8 +167,8 @@ pass  # connectors removed: curved((17.5, 76.61), (26.5, 76.61), -0.35); curved(
 # ---------- (a) numbered pipeline with counts and the two roles of MACE
 STEPS = [("1", "108 monolayers", "all X–A–M–Q, DFT relaxed;\nIP and EA on each face"),
          ("2", "7 796 interfaces", "4 contacts per pair, lattice-\nmatched (≤ 3%) of 23 112"),
-         ("3", "832 heterostructures", "lowest stacking, DFT relaxed;\ndipole, layer band edges"),
-         ("4", "599 fitting set", "both layers gapped; all\nvalues in steps 1–4 from DFT")]
+         ("3", "832 heterostructures", "lowest stacking, relaxed;\ndipole, layer band edges"),
+         ("4", "599 fitting set", "both layers gapped;\nsteps 1–4 all from DFT")]
 SY0 = 39.6; bw, bh, gap = 22.4, 8.2, 1.95; xs0 = 2.4
 SHD = ["#7FA3D9", "#5584C8", "#3767B4", "#1F4E9C"]; HH = 3.3
 from matplotlib.patches import Polygon
@@ -190,10 +190,10 @@ def tag(x, y, txt):
 tag(xs0, SY0 + bh + .7, "fine-tuned MACE: phonons of\nall 108 (check, no filtering)")
 tag(xs0 + 2 * (bw + gap), SY0 + bh + .7, "MACE-MP-0 rigid scan:\nstacking pre-selection")
 W.add_patch(FancyBboxPatch((xs0 + 3 * (bw + gap), SY0 + bh + .7), bw, 5.0, boxstyle="round,pad=0,rounding_size=0.8", fc="#EAF0FA", ec="#2F5DA8", lw=.7, ls=(0, (3, 2)), zorder=3))
-W.text(xs0 + 3 * (bw + gap) + bw / 2, SY0 + bh + 3.2, "+ 59 blind, 102 transfer interfaces\n(same DFT protocol, never fitted)", linespacing=1.1, ha="center", va="center", fontsize=6.4, color="#2F5DA8", zorder=4)
+W.text(xs0 + 3 * (bw + gap) + bw / 2, SY0 + bh + 3.2, "+ 59 blind, 102 transfer\n(same DFT, never fitted)", linespacing=1.1, ha="center", va="center", fontsize=6.4, color="#2F5DA8", zorder=4)
 # ---------- (b) chips -> hub (elbow), hub -> outputs (elbow)
 chips = [r"midgap offset $\Delta E_m$", r"gaps $E_{g,1}$, $E_{g,2}$", r"masses $m_v$, $m_c$", r"vacuum steps $s_1$, $s_2$", r"contact $\chi_{1,2}$, $n_Q$, $a$"]
-ys = [27.5 - k * 5.0 for k in range(5)]; HX, HY, HR = 35, 17.5, 7.4
+ys = [27.5 - k * 5.0 for k in range(5)]; HX, HY, HR = 35.3, 17.5, 8.4
 W.text(14.5, 31.2, "5 groups of monolayer descriptors", ha="center", fontsize=8.5, fontweight="bold", color=INK)
 for y, ch in zip(ys, chips):
     W.add_patch(FancyBboxPatch((4, y - 1.6), 16.5, 3.2, boxstyle="round,pad=0,rounding_size=1.2", fc="white", ec="#3A86C8", lw=.8, zorder=3))
@@ -205,8 +205,8 @@ cols = ["#2F5DA8", "#3A86C8", "#2E9E62", "#C8D93A", "#E08E2B", "#C0392B", "#8E44
 for k in range(8): W.add_patch(Wedge((HX, HY), HR, k * 45, (k + 1) * 45, width=.9, fc=cols[k], ec="none", alpha=.9, zorder=3))
 W.add_patch(Circle((HX, HY), HR - .9, fc="white", ec="none", zorder=3))
 W.text(HX, HY + 3.0, "models", ha="center", va="center", fontweight="bold", color=INK, zorder=4)
-W.text(HX - 4.6, HY - .7, "1  S(contact)\n2  ML correction\n3  classifier", ha="left", va="center", linespacing=1.15, color=INK, zorder=4)
-outs = [("Interface dipole  (1 + 2)", 27.5, "r² = 0.94 (CV)"), ("Hybridization regime  (3)", 17.5, "AUC = 0.87 (CV)"), ("Alignment type  (1–3 + gaps)", 7.5, "1 105 confident (of 6 212)")]
+W.text(HX - 6.0, HY - .9, "1  S(contact)\n2  ML correction\n3  classifier", ha="left", va="center", linespacing=1.15, color=INK, zorder=4)
+outs = [("Interface dipole  (1 + 2)", 27.5, "r² = 0.94 (CV)"), ("Hybridization regime  (3)", 17.5, "AUC = 0.87 (CV)"), ("Alignment type  (1–3)", 7.5, "1 105 confident (of 6 212)")]
 W.plot([HX + HR, 46.0], [HY, HY], c="#7A8494", lw=.9, zorder=2); W.plot([46.0, 46.0], [outs[0][1], outs[2][1]], c="#7A8494", lw=.9, zorder=2)
 T = pd.read_csv("train_oof.csv"); D = pd.read_csv("../ana2/all/pred_final.csv"); A = pd.read_csv("pred7796_hyb.csv"); A = A[A.conf]
 for k, (name, y, stat) in enumerate(outs):

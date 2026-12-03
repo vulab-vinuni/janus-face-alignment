@@ -116,7 +116,8 @@ for lo, hi in zip(bins[:-1], bins[1:]):
     s = D[(D.p_local >= lo) & (D.p_local < hi)]; acc.append((s.type_glr == s.type_dft).mean()); cnt_.append(len(s)); lb.append(f"{lo:.1f}–{min(hi, 1):.1f}\nn={len(s)}")
 import matplotlib.cm as _cm
 ax.bar(range(5), acc, .65, color=[_cm.Greens(v) for v in np.linspace(.3, .85, 5)], edgecolor="none")
-for j, (a_, n_) in enumerate(zip(acc, cnt_)): ax.text(j, a_ + .02, f"{a_:.2f}", ha="center", fontsize=8)
+base_ = (T.type_dft == "II").mean()
+for j, (a_, n_) in enumerate(zip(acc, cnt_)): ax.text(j, a_ - .02, f"{a_:.2f}", ha="center", va="top", fontsize=8) if abs(a_ - base_) < .1 else ax.text(j, a_ + .02, f"{a_:.2f}", ha="center", fontsize=8)
 ax.axhline((T.type_dft == "II").mean(), c="k", ls="--", lw=.8, label=f"always type II ({(T.type_dft == 'II').mean():.2f})"); ax.legend(loc="upper left", frameon=False, handlelength=1.6)
 ax.set_xticks(range(5)); ax.set_xticklabels(lb, fontsize=8); nomx(ax); ax.set(ylim=(0, 1.12), xlabel=r"predicted P($w_{min}\geq0.6$)", ylabel="type accuracy")
 ax = axs[3]
@@ -143,7 +144,7 @@ from matplotlib.patches import Patch; ax.legend([Patch(fc="#A9D3C4", ec="k", lw=
 TTY = {"I": "#7B3FA0", "II": "#12938F", "III": "#A61B1B"}            # same type colours as Fig. 2
 A = pd.read_csv("pred7796_hyb.csv"); A = A[(A.Eg1 > .05) & (A.Eg2 > .05)]
 ax = axs[6]; Al = A[A.p_local >= .3]; Ah = A[A.p_local < .3]
-ax.scatter(Ah.dE.abs(), Ah.Eg1 + Ah.Eg2, s=1.5, c="#E8B931", alpha=.5, lw=0, label="hybridized")
+ax.scatter(Ah.dE.abs(), Ah.Eg1 + Ah.Eg2, s=1.5, c="#C99A06", alpha=.6, lw=0, label="hybridized")
 for t in ("I", "II", "III"):
     d = Al[Al.type_hyb == t]; ax.scatter(d.dE.abs(), d.Eg1 + d.Eg2, s=3, c=TTY[t], lw=0, label=f"type {t}")
 ax.set(xlabel=r"$|\Delta E_m|$ (eV)", ylabel=r"$E_{g,1}+E_{g,2}$ (eV)", xlim=(0, 2), ylim=(0, 5)); ax.set_yticks(range(0, 6))
@@ -157,7 +158,7 @@ for k, (G, col, nm) in enumerate([(T, "type_dft", "DFT"), (Ac, "type_hyb", "pred
     fr = G.groupby("contact")[col].value_counts(normalize=True).unstack().reindex(["XX", "QX", "QQ"]).fillna(0); n = G.contact.value_counts().reindex(["XX", "QX", "QQ"]).fillna(0).astype(int)
     x = np.arange(3) + (k - .5) * (w + .04); bot = np.zeros(3)
     for t in ("I", "II", "III"): ax.bar(x, fr[t], w, bottom=bot, color=TTY[t], edgecolor="k", lw=.5, hatch=None if k == 0 else "////", alpha=1 if k == 0 else .85); bot += fr[t].values
-    if k == 1: ax.text(x[2], 1.015, f"n={n.iloc[2]}", ha="center", fontsize=6.5, va="bottom")
+    if k == 1: ax.text(x[2], 1.005, f"n={n.iloc[2]}", ha="center", fontsize=6.5, va="bottom")
 ax.set_xticks(range(3)); ax.set_xticklabels(["XX", "XQ", "QQ"]); nomx(ax); ax.set(ylim=(0, 1.08), ylabel="type fraction"); ax.set_yticks(np.arange(0, 1.01, .2))
 from matplotlib.patches import Patch
 _h = [Patch(fc=TTY["I"], ec="none", label="type I"), Patch(fc="w", ec="k", lw=.5, label="DFT (599)"), Patch(fc=TTY["II"], ec="none", label="type II"),

@@ -37,7 +37,7 @@ for i, (lb, r) in enumerate(P.iterrows()):
     a.add_patch(Rectangle((-.28, 0.96), 1.56, .32, fc="none", ec="0.35", lw=.8, ls=":"))
     if i == 0:
         a.add_patch(Rectangle((-.42, .07), .045, .91, fc=L1C, ec="none", clip_on=False)); a.add_patch(Rectangle((-.42, 1.24), .045, .91, fc=L2C, ec="none", clip_on=False))
-        a.text(-.5, .52, "SeAlSnAs", rotation=90, ha="right", va="center", color=L1C, fontweight="bold", clip_on=False); a.text(-.5, 1.7, "TeGaGeP", rotation=90, ha="right", va="center", color=L2C, fontweight="bold", clip_on=False)
+        a.text(-.5, .07, "SeAlSnAs", rotation=90, ha="right", va="bottom", color=L1C, fontweight="bold", clip_on=False); a.text(-.5, 1.24, "TeGaGeP", rotation=90, ha="right", va="bottom", color=L2C, fontweight="bold", clip_on=False)
     a.text(.51, 2.25, lb, ha="center", va="bottom", fontsize=12, fontweight="bold", color=CC[lb])
     # --- giản đồ cạnh vùng theo lớp
     ax = fig.add_subplot(gs[1, i])
