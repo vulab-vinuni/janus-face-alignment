@@ -107,8 +107,8 @@ ax = axs[0]
 CA = C
 for c in ("XX", "QX", "QQ"):
     w_ = D[D.contact == c].w_min; md = np.median(w_)
-    be = np.linspace(0, 1, 21); hc, _ = np.histogram(w_, bins=be)
-    ax.step(be, np.r_[hc, hc[-1]], where="post", color=CA[c], lw=2.0, label=f"{LB[c]} (median {md:.2f})")
+    be = np.linspace(0, 1, 21); hc, _ = np.histogram(w_, bins=be); j_ = ("XX", "QX", "QQ").index(c); bw_ = (be[1] - be[0]) / 3
+    ax.bar(be[:-1] + (j_ + .5) * bw_, hc, width=bw_, color=CA[c], edgecolor="none", alpha=.9, label=f"{LB[c]} (median {md:.2f})")
     ax.plot([md, md], [0, 47], color=CA[c], ls="--", lw=1.4)
 ax.set(xlabel=r"$w_{min}$", ylabel="count", ylim=(0, 70), xlim=(0, 1)); ax.legend(loc="upper right", fontsize=8.0, handlelength=1.6, borderaxespad=.2)
 th = np.arange(0, .86, .05); ax = axs[1]
