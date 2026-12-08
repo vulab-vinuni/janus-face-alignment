@@ -18,6 +18,11 @@ Each manuscript version refers to a fixed release of this repository; the `main`
 
 Releases only add files; nothing described in an earlier version has been removed or changed. Supplementary figure and table numbers differ between the two manuscript versions because the Supplementary Information was reorganized for the submission.
 
+
+## Note on Pb-containing structures
+
+The Pb atoms were described with the fully relativistic SG15 pseudopotential, which Quantum ESPRESSO j-averages in calculations without spin–orbit coupling. In this scalar limit the potential overbinds Pb (In–Pb in SeInPbP: 2.821 Å, against 2.932 Å with the scalar-relativistic SG15, 2.929 Å with PseudoDojo and 2.930 Å with VASP PAW), so the Pb monolayers are compressed by 1.4–1.8 % (19 compounds recomputed with SOC; the other eight are expected to behave alike) and their scalar PBE gaps are too large by about 0.26 eV. The same applies to the Pb-containing compounds of the 1 328-monolayer database. Pb-containing interfaces and monolayers are flagged with a `contains_Pb` column in `data/heterostructures/het599_training_set.csv`, `data/predictions/alignment_map7796.csv`, `data/predictions/interfaces7796_descriptors.csv` and `data/janus1328/Supplementary_Data_2_Janus1328.csv`. Because the lattice-matching criterion (≤ 3 %) was evaluated with these lattice constants, the set of matched Pb-containing interfaces and the strain on Pb layers are shifted accordingly. All main conclusions hold without the Pb-containing interfaces (Supplementary Note 10 of the paper).
+
 ## Contents
 
 | Path | Description |
